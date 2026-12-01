@@ -246,7 +246,7 @@ h3{font-size:16px;margin:16px 0 6px}
         </div>
       </details>
       <div class="unv" id="unv" hidden><b>Unverified calendar.</b> <span id="unvTxt"></span> <button id="unvOk">Looks right, mark verified</button> <button id="unvFix">Fix dates</button></div>
-      <h1 id="h1">School Year Elevation Profile<sup class="tm">™</sup></h1>
+      <h1 id="h1">SchoolScape<sup class="tm">™</sup></h1>
       <p class="sub" id="sub"></p>
       <details class="chk" id="chk" hidden><summary>Not yet verified</summary><p id="chkTxt"></p></details>
     </div>
@@ -333,7 +333,7 @@ h3{font-size:16px;margin:16px 0 6px}
   <footer class="legal">
     <p>Calendar data is for reference only. Check your district’s official calendar.</p>
     <p>This site doesn’t collect personal information. It counts anonymous page visits only.</p>
-    <p>© 2026 J.J. Reyes. Reyes Report™ and School Year Elevation Profile™ are trademarks of J.J. Reyes. All rights reserved.</p>
+    <p>© 2026 J.J. Reyes. Reyes Report™ and SchoolScape™ are trademarks of J.J. Reyes. All rights reserved.</p>
   </footer>
 </div>
 <script src="districts.js?v=20261201b"></script>
@@ -387,7 +387,7 @@ function load(key){
   TOTAL=n;HALF=Math.max(1,Math.floor(n/2));HALFD=(days.find(d=>d.n===HALF)||{s:START}).s;
   QS.forEach(q=>q.n=cnt(q.a,q.b));setPal();if(typeof qEdFill==='function'&&$('qEdQ'))qEdFill();
   document.documentElement.style.setProperty('--brand',DI.card);
-  $('h1').innerHTML=esc(DI.short)+' 2026–27 School Year Elevation Profile<sup class="tm">™</sup><br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
+  $('h1').innerHTML=esc(DI.short)+' 2026–27 SchoolScape<sup class="tm">™</sup><br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
   $('chk').hidden=!DI.check;$('chkTxt').textContent=DI.check||'';
   $('distName').textContent=DI.name+', '+DI.state;
   $('sub').textContent='Each column is one day. '+TOTAL+' student days, '+fMD.format(D(START))+', 2026 to '+fMD.format(D(END))+', 2027.';
