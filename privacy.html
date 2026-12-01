@@ -9,9 +9,11 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0d1b4b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Inter (SIL Open Font License 1.1, see Inter-OFL.txt), hosted on this site */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#eef0f5,#0a1028);--ink:light-dark(#0d1b4b,#e8ecf8);--soft:light-dark(#4a5577,#a9b3d4);--card:light-dark(#ffffff,#141c3c);--line:light-dark(#d6dae6,#2a3459);--link:light-dark(#2643a8,#9fb4ff);--navy:#0d1b4b;--gold:#b89b5e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -72,10 +74,10 @@ code{font-size:.9em;background:light-dark(#eef0f5,#0a1028);padding:1px 5px;borde
 <p>We use Vercel Web Analytics to count page visits. It doesn’t use cookies and doesn’t identify you. We see totals only, such as how many visits a page got and the general type of device or country they came from.</p>
 
 <h2>Services that deliver the site</h2>
-<p>Like any website, a few outside services help deliver the pages. When your browser connects to them, they receive basic technical information such as your IP address and browser type. We don’t receive that information from them.</p>
+<p>Like any website, the site needs a web host to deliver its pages. When your browser connects, the host receives basic technical information such as your IP address and browser type. We don’t receive that information from it.</p>
 <ul>
 <li><strong>Vercel</strong> hosts the website. It handles standard web requests and keeps short-term technical logs to run the service and prevent abuse. See <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel’s privacy policy</a>.</li>
-<li><strong>Google Fonts</strong> currently supplies the site’s typeface (Inter), so your browser also connects to Google’s servers. See <a href="https://policies.google.com/privacy" rel="noopener">Google’s privacy policy</a>. We plan to host the font on reyesreport.com itself soon, and we’ll update this page when we do.</li>
+<li><strong>Fonts</strong> are stored on reyesreport.com itself, so loading the site doesn’t contact Google or any other font service.</li>
 </ul>
 
 <h2>Children and students</h2>
