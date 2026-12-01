@@ -92,6 +92,13 @@ h3{font-size:16px;margin:16px 0 6px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
 .grid2 label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 .grid2 .full{grid-column:1/-1}
+.qedb{font:600 14px Inter,sans-serif;border:1px dashed var(--soft);background:var(--card);color:var(--ink);border-radius:9px;padding:0 12px;min-height:42px;cursor:pointer}
+.qedb.on{border-style:solid;border-color:#2e7d4f;color:#2e7d4f}
+#qEdQ input.bad{border-color:#e4572e}
+#cbBtn[aria-pressed=true]{background:#0d1b4b;color:#fff;border-color:#0d1b4b}
+.cb .q.now{background:#009E73}
+.cb .q i{background:#D55E00}
+.cb .qedb.on{border-color:#009E73;color:#00775a}
 .rowb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .rowb .now,#adGo{background:#e4572e;border-color:#e4572e;color:#fff}
 .addf{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;margin:12px 0}
@@ -210,6 +217,7 @@ h3{font-size:16px;margin:16px 0 6px}
     <div class="seg" id="views" role="group" aria-label="View">
       <button data-v="year">School year</button><button data-v="quarter">Quarter</button><button data-v="month">Month</button><button data-v="week">Week</button>
     </div>
+    <button class="qedb" id="qEdBtn" title="Type in your own quarter dates">✎ Quarters</button>
     <span class="lab" hidden>Marker</span>
     <div class="seg" id="marks" hidden role="group" aria-label="Today marker style">
       <button data-m="pin">Pin</button><button data-m="spot">Spotlight</button><button data-m="trail">Trail</button>
@@ -222,6 +230,7 @@ h3{font-size:16px;margin:16px 0 6px}
       <button id="next" aria-label="Forward">›</button>
       <button id="now" class="now">Today</button>
       <button id="board" aria-pressed="false" title="Classroom board mode">Board</button>
+      <button id="cbBtn" aria-pressed="false" title="Color-blind friendly colors">◐ Color-blind</button>
       <button id="fs" aria-label="Full screen">⛶</button>
     </div>
   </div>
@@ -258,6 +267,12 @@ h3{font-size:16px;margin:16px 0 6px}
     <h3>Quarters <span class="hint">(leave blank if none)</span></h3>
     <div class="qgrid" id="fxQ"></div>
     <div class="rowb"><button id="fxSave" class="now">Save changes</button> <span class="msg" id="fxMsg"></span></div>
+  </section>
+  <section class="panel" id="qEd" hidden>
+    <div class="mine-head"><h2>Your quarters · <span id="qEdName"></span></h2><button class="x" id="qEdX" aria-label="Close">×</button></div>
+    <p class="hint" id="qEdHint"></p>
+    <div class="qgrid" id="qEdQ"></div>
+    <div class="rowb"><button id="qEdSave" class="now">Save quarters</button> <button id="qEdReset">Reset to school’s dates</button> <span class="msg" id="qEdMsg"></span></div>
   </section>
   <section class="mine-box">
     <div class="mine-head"><h2>Your dates</h2><span class="saved" id="saved"></span></div>
@@ -297,27 +312,40 @@ const PAL={wc:['#cfd3da','#cde3e4','#8cc2c5','#3f8f94','#1d5f66','#0b3a40'],offC
 function fromDoc(id,x){if(!x||!x.name||!x.start||!x.end)return null;const off={};(x.off||[]).forEach(o=>{if(o&&o.d)off[o.d]=String(o.n||'Day off').slice(0,30)});
   return Object.assign({key:id,name:String(x.name).slice(0,80),short:String(x.short||x.name).slice(0,40),state:String(x.state||'').slice(0,2),zips:Array.isArray(x.zips)?x.zips.map(String):[],edition:'School Year Edition',start:x.start,end:x.end,off,qs:(x.qs||[]).filter(q=>q&&q.a&&q.b).map(q=>({q:String(q.q).slice(0,4),a:q.a,b:q.b})),src:String(x.src||'').slice(0,300),status:x.status==='verified'?'verified':'unverified',stated:x.stated||null,shared:true},PAL)}
 let DB=null,SAMPLE=null,distCol=null,restored=false;
-let DI,START,END,TOTAL,HALF,HALFD,QS,days,by;
+let DI,START,END,TOTAL,HALF,HALFD,QS,QMINE,days,by;
+// color-blind friendly mode (Okabe-Ito accents + one blue lightness ramp; days off also hatched)
+let CB=false;try{CB=localStorage.getItem('rr-cb')==='1'}catch(e){}
+let WC,OFFC,OFFINK,HOT,HALFC,QEND,MINEC;
+const MT0={test:'#0f8b8d',due:'#d97706',rc:'#2e7d4f',event:'#c2185b'},MTCB={test:'#0072B2',due:'#E69F00',rc:'#009E73',event:'#CC79A7'};
+function setPal(){
+  if(CB){WC=['#cfd3da','#deebf7','#9ecae1','#4f9bd1','#2166ac','#08306b'];OFFC='#E69F00';OFFINK='#8a5a00';HOT='#D55E00';HALFC='#882255';QEND='#009E73';MINEC='#56B4E9'}
+  else{WC=DI.wc;OFFC=DI.offC;OFFINK=DI.offInk;HOT='#e4572e';HALFC='#6b3fa0';QEND='#2e7d4f';MINEC='#0f8b8d'}
+  if(typeof MT!=='undefined')Object.keys(MT).forEach(k=>MT[k][1]=(CB?MTCB:MT0)[k]);
+  document.documentElement.classList.toggle('cb',CB);
+  const b=document.getElementById('cbBtn');if(b){b.setAttribute('aria-pressed',CB);b.textContent=CB?'◐ Color-blind: on':'◐ Color-blind'}
+}
+const qGet=()=>{try{const o=JSON.parse(localStorage.getItem('rr-qs')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
+const qSet=o=>{try{localStorage.setItem('rr-qs',JSON.stringify(o));return true}catch(e){return false}};
 function load(key){
-  DI=DISTRICTS[key]||DISTRICTS.necsd;START=DI.start;END=DI.end;QS=DI.qs;days=[];by={};let n=0;
+  DI=DISTRICTS[key]||DISTRICTS.necsd;START=DI.start;END=DI.end;QMINE=!!(qGet()[key]||[]).length;QS=(QMINE?qGet()[key]:DI.qs).map(q=>Object.assign({},q));days=[];by={};let n=0;
   for(let s='2026-08-24';s<='2027-07-04';s=add(s,1)){
     const w=D(s).getUTCDay();let t;
     if(w===0||w===6)t='weekend';else if(s<START||s>END)t='out';else if(DI.off[s])t='off';else{t='school';n++}
     const d={s,w,t,n:t==='school'?n:0,hol:t==='off'?DI.off[s]:'',mon:add(s,-((w+6)%7))};days.push(d);by[s]=d}
   const wk={};days.forEach(d=>{if(d.t==='school')wk[d.mon]=(wk[d.mon]||0)+1});days.forEach(d=>d.k=wk[d.mon]||0);
   TOTAL=n;HALF=Math.max(1,Math.floor(n/2));HALFD=(days.find(d=>d.n===HALF)||{s:START}).s;
-  QS.forEach(q=>q.n=cnt(q.a,q.b));
+  QS.forEach(q=>q.n=cnt(q.a,q.b));setPal();
   document.documentElement.style.setProperty('--brand',DI.card);
   $('h1').innerHTML=esc(DI.short)+' 2026–27 Elevation Profile<br>'+esc(DI.edition);
   $('distName').textContent=DI.name+', '+DI.state;
   $('sub').textContent='Each column is one day. '+TOTAL+' student days, '+fMD.format(D(START))+', 2026 to '+fMD.format(D(END))+', 2027.';
-  $('src').textContent=DI.src+' Updates itself each day, New York time.';
+  $('src').textContent=DI.src+(QMINE?' Quarters: your own dates, saved on this device.':'')+' Updates itself each day, New York time.';$('qEdBtn').classList.toggle('on',QMINE);$('qEdBtn').textContent=QMINE?'✎ Your quarters':'✎ Quarters';
   $('rr').src=LOGOS[DI.logo];
   $('unv').hidden=DI.status!=='unverified';
   if(DI.status==='unverified')$('unvTxt').textContent='Claude built this from an uploaded calendar'+(DI.stated&&DI.stated!==TOTAL?' and counts '+TOTAL+' student days, but the calendar says '+DI.stated+'. ':'. ')+'Check the days off before relying on it.';
-  const qb=document.querySelector('[data-v=quarter]');qb.disabled=!QS.length;qb.title=QS.length?'':'Quarter dates not added for this district yet';
+  const qb=document.querySelector('[data-v=quarter]');qb.disabled=!QS.length;qb.title=QS.length?'':'No quarter dates yet. Tap ✎ Quarters to type them in.';
   if(!QS.length&&st.view==='quarter')st.view='year';
-  $('legend').innerHTML=[[DI.wc[5],'5-day week'],[DI.wc[4],'4-day'],[DI.wc[3],'3-day'],[DI.wc[2],'2-day'],[DI.wc[0],'Weekend'],[DI.offC,'Day off'],['#e4572e','Today'],['#6b3fa0','Halfway / last day']].concat(QS.length?[['#2e7d4f','Quarter end']]:[]).concat([['#0f8b8d','Your dates']]).map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('');
+  $('legend').innerHTML=[[WC[5],'5-day week'],[WC[4],'4-day'],[WC[3],'3-day'],[WC[2],'2-day'],[WC[0],'Weekend'],[OFFC,'Day off'],[HOT,'Today'],[HALFC,'Halfway / last day']].concat(QS.length?[[QEND,'Quarter end']]:[]).concat([[MINEC,'Your dates']]).map(([c,t])=>'<span><i style="background:'+(CB&&t==='Day off'?'repeating-linear-gradient(45deg,'+c+' 0 3px,#fff 3px 5px)':c)+'"></i>'+t+'</span>').join('');
 }
 const cnt=(a,z)=>days.filter(x=>x.t==='school'&&x.s>=a&&x.s<=z).length;
 const prevSchool=s=>{for(let i=days.indexOf(by[s]);i>=0;i--)if(days[i].t==='school')return days[i];return null};
@@ -394,12 +422,13 @@ function draw(host,row){
   const f=st.focus,fi=ds.findIndex(d=>d.s===f),fd=by[f],nx=nextSchool(f),ni=nx?ds.findIndex(d=>d.s===nx.s):-1,mark=fi>=0?st.mark:'';
   const ink=DI.ink;let o='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(5)+'" y2="'+y(5)+'" stroke="#d8dce6" stroke-dasharray="3 4"/>';
   ds.forEach((d,i)=>{let v=0,c='';
-    if(d.t==='school'){v=d.k;c=DI.wc[d.k]}else if(d.t==='weekend'){v=.3;c=DI.wc[0]}else if(d.t==='off'){v=.3;c=DI.offC}
+    if(d.t==='school'){v=d.k;c=WC[d.k]}else if(d.t==='weekend'){v=.3;c=WC[0]}else if(d.t==='off'){v=.3;c=OFFC}
     if(!c)return;let op=1;
     if(st.mark==='spot'&&i!==fi&&d.mon!==fd.mon)op=.16;
     if(st.mark==='trail'&&d.s>f)op=.28;if(st.mark==='pin'&&d.s<f)op=.84;
-    if(i===fi&&d.t==='school')c='#e4572e';
-    o+='<rect x="'+X(i)+'" y="'+y(v)+'" width="'+bw+'" height="'+(y(0)-y(v))+'" fill="'+c+'" opacity="'+op+'" rx="'+(big?4:0)+'"/>';
+    if(i===fi&&d.t==='school')c=HOT;
+    o+='<rect x="'+X(i)+'" y="'+y(v)+'" width="'+bw+'" height="'+(y(0)-y(v))+'" fill="'+c+'" opacity="'+op+'" rx="'+(big?4:0)+'"'+(CB&&i===fi&&d.t==='school'?' stroke="#000" stroke-width="2"':'')+'/>';
+    if(CB&&d.t==='off')o+='<rect x="'+X(i)+'" y="'+(y(5)+(y(.3)-y(5))*.55)+'" width="'+bw+'" height="'+((y(.3)-y(5))*.45)+'" fill="url(#cbh)" opacity="'+op+'"/>';
     if(big&&d.t==='school')o+='<text class="w" x="'+C(i)+'" y="'+(y(v)+26)+'" text-anchor="middle" font-size="'+(W<600?13:18)+'" font-weight="800" fill="#fff">'+(W<600?d.n:'Day '+d.n)+'</text>'});
   o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="'+ink+'"/>';
   const seen={};
@@ -408,35 +437,35 @@ function draw(host,row){
     if(cw*idx.length>=16||big)o+='<text x="'+cx+'" y="'+(y(d.k)-7)+'" text-anchor="middle" font-size="'+(big?15:12)+'" font-weight="700" fill="'+ink+'">'+(big?d.k+'-day week':d.k+'d')+'</text>'});
   const runs=[];ds.forEach((d,i)=>{if(d.t!=='off')return;const r=runs[runs.length-1];if(r&&r.n===d.hol&&i-r.e<=3)r.e=i;else runs.push({n:d.hol,s:i,e:i})});
   runs.forEach(r=>{const cx=(C(r.s)+C(r.e))/2,span=(r.e-r.s+1)*cw,fs=big?15:mid?12:11;
-    if(span>=r.n.length*fs*.62)o+='<text x="'+cx+'" y="'+(y(.3)-8)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="'+DI.offInk+'">'+esc(r.n)+'</text>';
+    if(span>=r.n.length*fs*.62)o+='<text x="'+cx+'" y="'+(y(.3)-8)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="'+OFFINK+'">'+esc(r.n)+'</text>';
     else if(cw>=8){const kk=ds[r.s].k,wi=ds.map((e,j)=>e.mon===ds[r.s].mon&&e.t==='school'?j:-1).filter(j=>j>=0),inside=kk&&wi.length&&wi[0]<r.s&&wi[wi.length-1]>r.e,room=y(.3)-6-(inside?y(kk)+6:T-22),rf=Math.max(8,Math.min(fs,room/(r.n.length*.68)));let nm=r.n.toUpperCase();if(nm.length*rf*.68>room)nm=nm.replace('MID-WINTER','MID-WINT.').replace('CONFERENCE','CONF.').replace('THANKSGIVING','THANKSG.').replace('MEMORIAL DAY','MEMORIAL').replace('ROSH HASHANAH','ROSH HASH.');if(nm.length*rf*.68>room)nm=nm.replace(/ DAY$/,'');const mx=Math.floor(room/(rf*.68));if(nm.length>mx)nm=mx>=3?nm.slice(0,mx-1)+'.':'';
-      o+='<text transform="translate('+(cx+rf*.35)+','+(y(.3)-6)+') rotate(-90)" font-size="'+rf+'" font-weight="700" fill="'+DI.offInk+'">'+esc(nm)+'</text>'}
-    if(r.e>r.s)o+='<path d="M'+X(r.s)+' '+(y(.3)-3)+'v-3H'+(X(r.e)+bw)+'v3" fill="none" stroke="'+DI.offC+'"/>'});
+      o+='<text transform="translate('+(cx+rf*.35)+','+(y(.3)-6)+') rotate(-90)" font-size="'+rf+'" font-weight="700" fill="'+OFFINK+'">'+esc(nm)+'</text>'}
+    if(r.e>r.s)o+='<path d="M'+X(r.s)+' '+(y(.3)-3)+'v-3H'+(X(r.e)+bw)+'v3" fill="none" stroke="'+OFFC+'"/>'});
   // your dates lane
   const md=myDates();
   ds.forEach((d,i)=>{const hits=md.filter(m=>m.s===d.s);if(!hits.length)return;const c=MT[hits[0].type][1],cx=C(i),r=Math.min(6,Math.max(3.5,cw*.4));
     o+='<g><title>'+esc(hits.map(h=>h.label).join(', '))+'</title><path d="M'+cx+' '+(y(0)+LN/2-r)+'l'+r+' '+r+'l-'+r+' '+r+'z" fill="'+c+'"/></g>';
     if(big||(mid&&cw>=40)){const lb=hits.map(h=>h.label).join(', '),max=Math.floor(bw/(big?7.5:6.5));o+='<text x="'+cx+'" y="'+(d.t==='school'?y(0)-12:y(.3)-10)+'" text-anchor="middle" font-size="'+(big?13:11)+'" font-weight="700" fill="'+(d.t==='school'?'#fff':c)+'" class="'+(d.t==='school'?'w':'')+'">'+esc(lb.length>max?lb.slice(0,max-1)+'…':lb)+'</text>'}});
-  ds.forEach((d,i)=>{const col=d.t==='school'?ink:d.t==='off'?DI.offInk:'#8a91a6',hot=i===fi?'#e4572e':col,fw=i===fi?800:500,dd=+d.s.slice(8);
+  ds.forEach((d,i)=>{const col=d.t==='school'?ink:d.t==='off'?OFFINK:'#8a91a6',hot=i===fi?HOT:col,fw=i===fi?800:500,dd=+d.s.slice(8);
     if(big)o+='<text x="'+C(i)+'" y="'+(Y0+22)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+hot+'">'+fWd.format(D(d.s))+'</text><text x="'+C(i)+'" y="'+(Y0+42)+'" text-anchor="middle" font-size="15" font-weight="'+fw+'" fill="'+hot+'">'+fMD.format(D(d.s))+'</text>';
     else if(lett)o+='<text x="'+C(i)+'" y="'+(Y0+15)+'" text-anchor="middle" font-size="10" fill="'+hot+'" font-weight="'+fw+'">'+'SMTWTFS'[d.w]+'</text><text x="'+C(i)+'" y="'+(Y0+30)+'" text-anchor="middle" font-size="11" fill="'+hot+'" font-weight="'+fw+'">'+dd+'</text>';
     else if(rot)o+='<text transform="translate('+(C(i)+rf*.36)+','+(Y0+4)+') rotate(-90)" text-anchor="end" font-size="'+rf+'" fill="'+hot+'" font-weight="'+(i===fi?800:d.t==='school'?600:400)+'">'+(+d.s.slice(5,7))+'/'+dd+'</text>';
     else if(d.w===1)o+='<text x="'+C(i)+'" y="'+(Y0+14)+'" text-anchor="middle" font-size="9" fill="'+col+'">'+(+d.s.slice(5,7))+'/'+dd+'</text>';
     if(dd===1&&i>0&&!big&&!mid)o+='<line x1="'+(L+i*cw)+'" x2="'+(L+i*cw)+'" y1="'+Y0+'" y2="'+(H-2)+'" stroke="'+ink+'"/>'});
   if(!big&&!mid){const ms={};ds.forEach((d,i)=>{const k=d.s.slice(0,7);(ms[k]=ms[k]||[]).push(i)});Object.keys(ms).forEach(k=>{const a=ms[k];if(a.length<6)return;o+='<text x="'+(C(a[0])+C(a[a.length-1]))/2+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" font-weight="600" fill="'+ink+'">'+fMon.format(D(k+'-01')).replace(' 20',' ’')+'</text>'})}
-  const ms2=[[HALFD,'Halfway · day '+HALF],[END,'Last day']].concat(QS.filter(q=>q.b!==END).map(q=>[q.b,'End '+q.q,'#2e7d4f']));
-  ms2.forEach(([s,t,col])=>{const i=ds.findIndex(d=>d.s===s);if(i<0)return;const qe=!!col;col=col||'#6b3fa0';const x=L+(i+1)*cw-(cw-bw)/2+1;
+  const ms2=[[HALFD,'Halfway · day '+HALF],[END,'Last day']].concat(QS.filter(q=>q.b!==END).map(q=>[q.b,'End '+q.q,QEND]));
+  ms2.forEach(([s,t,col])=>{const i=ds.findIndex(d=>d.s===s);if(i<0)return;const qe=!!col;col=col||HALFC;const x=L+(i+1)*cw-(cw-bw)/2+1;
     o+='<line x1="'+x+'" x2="'+x+'" y1="'+(qe?T-34:T-22)+'" y2="'+y(0)+'" stroke="'+col+'" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(x<70?x+4:x-4)+'" y="'+(qe?T-38:T-26)+'" text-anchor="'+(x<70?'start':'end')+'" font-size="12" font-weight="700" fill="'+col+'">'+t+'</text>'});
   if(fi>=0){const cx=C(fi),sch=fd.t==='school',top=sch?y(fd.k):y(.3);
-    if(!sch)o+='<rect x="'+(X(fi)-2)+'" y="'+y(5)+'" width="'+(bw+4)+'" height="'+(y(0)-y(5))+'" fill="none" stroke="#e4572e" stroke-width="2" stroke-dasharray="4 3" rx="3"/>';
-    if(ni>=0&&!sch)o+='<circle cx="'+C(ni)+'" cy="'+(y(nx.k)-(big?30:22))+'" r="4" fill="#e4572e"/>';
-    if(mark==='pin')o+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(T-14)+'" y2="'+top+'" stroke="#e4572e" stroke-width="2"/><circle class="pulse" cx="'+cx+'" cy="'+(T-14)+'" r="6" fill="#e4572e"/><circle cx="'+cx+'" cy="'+(T-14)+'" r="6" fill="#e4572e" stroke="#fff" stroke-width="2"/>';
-    if(mark==='spot')o+='<rect x="'+(X(fi)-4)+'" y="'+(top-4)+'" width="'+(bw+8)+'" height="'+(y(0)-top+8)+'" fill="none" stroke="#e4572e" stroke-width="3" rx="4"/>';
-    if(mark==='trail')o+='<path d="M'+cx+' '+(Y0+2)+'l-7 10h14z" fill="#e4572e"/><line x1="'+L+'" x2="'+cx+'" y1="'+(y(0)+1)+'" y2="'+(y(0)+1)+'" stroke="#e4572e" stroke-width="3"/>';
+    if(!sch)o+='<rect x="'+(X(fi)-2)+'" y="'+y(5)+'" width="'+(bw+4)+'" height="'+(y(0)-y(5))+'" fill="none" stroke="'+HOT+'" stroke-width="2" stroke-dasharray="4 3" rx="3"/>';
+    if(ni>=0&&!sch)o+='<circle cx="'+C(ni)+'" cy="'+(y(nx.k)-(big?30:22))+'" r="4" fill="'+HOT+'"/>';
+    if(mark==='pin')o+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(T-14)+'" y2="'+top+'" stroke="'+HOT+'" stroke-width="2"/><circle class="pulse" cx="'+cx+'" cy="'+(T-14)+'" r="6" fill="'+HOT+'"/><circle cx="'+cx+'" cy="'+(T-14)+'" r="6" fill="'+HOT+'" stroke="#fff" stroke-width="2"/>';
+    if(mark==='spot')o+='<rect x="'+(X(fi)-4)+'" y="'+(top-4)+'" width="'+(bw+8)+'" height="'+(y(0)-top+8)+'" fill="none" stroke="'+HOT+'" stroke-width="3" rx="4"/>';
+    if(mark==='trail')o+='<path d="M'+cx+' '+(Y0+2)+'l-7 10h14z" fill="'+HOT+'"/><line x1="'+L+'" x2="'+cx+'" y1="'+(y(0)+1)+'" y2="'+(y(0)+1)+'" stroke="'+HOT+'" stroke-width="3"/>';
     const lab=sch?'Today · Day '+fd.n:fd.t==='weekend'?'Today · weekend':fd.t==='off'?'Today · day off':'Today';
     const lw=lab.length*7.3+20,lx=Math.max(L,Math.min(W-R-lw,cx-lw/2)),ly=mark==='pin'?T-50:T-40;
-    o+='<rect x="'+lx+'" y="'+ly+'" width="'+lw+'" height="24" rx="12" fill="#e4572e"/><text class="w" x="'+(lx+lw/2)+'" y="'+(ly+16.5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+lab+'</text>'}
-  host.innerHTML='<svg role="img" aria-label="'+esc(row.t)+'">'+o+'</svg>';
+    o+='<rect x="'+lx+'" y="'+ly+'" width="'+lw+'" height="24" rx="12" fill="'+HOT+'"/><text class="w" x="'+(lx+lw/2)+'" y="'+(ly+16.5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+lab+'</text>'}
+  host.innerHTML='<svg role="img" aria-label="'+esc(row.t)+'">'+(CB?'<defs><pattern id="cbh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="'+OFFC+'" opacity=".25"/><line x1="0" y1="0" x2="0" y2="6" stroke="'+OFFC+'" stroke-width="2.5"/></pattern></defs>':'')+o+'</svg>';
 }
 
 function list(){
@@ -465,7 +494,7 @@ function fillDist(){
   const live=Object.values(DISTRICTS).filter(d=>d.state===s);
   $('dSel').innerHTML=(live.some(d=>d.key===st.dist)?'':'<option value="" disabled selected>Choose a school…</option>')+live.map(d=>'<option value="'+d.key+'"'+(d.key===st.dist?' selected':'')+'>'+esc(d.name)+'</option>').join('')+((SOON[s]||[]).length?'<optgroup label="Calendar coming soon">'+SOON[s].map(n=>'<option disabled>'+esc(n)+'</option>').join('')+'</optgroup>':'')+(SAMPLE?'<option value="+add">＋ Add another district…</option>':'<option value="+add">＋ Your district? (coming soon)</option>')+(live.length?'':'<option disabled selected>No districts yet</option>');
 }
-function pick(k){st.dist=k;save();$('distBox').open=false;load(k);fillDist();render()}
+function pick(k){st.dist=k;save();$('qEd').hidden=true;$('distBox').open=false;load(k);fillDist();render()}
 $('stSel').onchange=()=>{fillDist();$('distMsg').textContent=LIVEST.includes($('stSel').value)?'':'Districts in '+$('stSel').value+' are coming soon.'};
 $('dSel').onchange=e=>{if(!e.target.value)return;if(e.target.value==='+add'){openAdd('',$('stSel').value);fillDist();return}pick(e.target.value);$('distMsg').textContent=''};
 function openAdd(name,state){$('addD').hidden=false;$('addDF').querySelectorAll('label,#adGo').forEach(x=>x.hidden=!SAMPLE);$('adHint').hidden=!SAMPLE;$('adName').value=name||'';$('adState').innerHTML=ALLST.map(s=>'<option'+(s===(state||'NY')?' selected':'')+'>'+s+'</option>').join('');$('adMsg').textContent=SAMPLE?'':'Adding your own district is coming soon to Reyes Report. Right now the site has '+Object.values(DISTRICTS).map(d=>d.short).join(', ')+'.';$('distBox').open=false;$('addD').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -526,6 +555,20 @@ $('fxSave').onclick=async()=>{const a=$('fxStart').value,z=$('fxEnd').value;if(!
   const qs=[];document.querySelectorAll('#fxQ input').forEach(el=>{const i=+el.dataset.i;qs[i]=qs[i]||{q:'Q'+(i+1)};qs[i][el.dataset.f]=el.value});
   Object.assign(DI,{start:a,end:z,off:fx.off,qs:qs.filter(q=>q&&q.a&&q.b)});
   const ok=await saveDist(DI.key);$('fxMsg').textContent=ok?'Saved.':'Saved here, but not shared.';load(DI.key);render()};
+// your own quarters (saved in this browser)
+function qEdDraw(list){$('qEdQ').innerHTML=[0,1,2,3].map(i=>{const q=list[i]||{};return '<span>Q'+(i+1)+'</span><input type="date" min="2026-08-24" max="2027-07-02" data-i="'+i+'" data-f="a" value="'+(q.a||'')+'" aria-label="Q'+(i+1)+' start"><input type="date" min="2026-08-24" max="2027-07-02" data-i="'+i+'" data-f="b" value="'+(q.b||'')+'" aria-label="Q'+(i+1)+' end">'}).join('')}
+function qEdOpen(){$('qEdName').textContent=DI.short;$('qEdMsg').textContent='';
+  $('qEdHint').textContent=(QMINE?'These are your own quarter dates. ':DI.qs.length?'Filled in with '+DI.short+'’s quarter dates. ':DI.short+' doesn’t publish quarter dates, so type yours in. ')+'Enter the first and last day of each quarter. They are saved on this device only.';
+  $('qEdReset').hidden=!QMINE;qEdDraw(QS);$('qEd').hidden=false;$('qEd').scrollIntoView({behavior:'smooth',block:'start'})}
+$('qEdBtn').onclick=qEdOpen;
+$('qEdX').onclick=()=>{$('qEd').hidden=true};
+$('qEdSave').onclick=()=>{const rows=[];let bad='';document.querySelectorAll('#qEdQ input').forEach(el=>{el.classList.remove('bad');const i=+el.dataset.i;rows[i]=rows[i]||{q:'Q'+(i+1),els:[]};rows[i][el.dataset.f]=el.value;rows[i].els.push(el)});
+  const out=[];rows.forEach(r=>{if(!r.a&&!r.b)return;if(!r.a||!r.b||r.b<r.a){bad=bad||r.q+' needs a start and an end, with the end after the start.';r.els.forEach(e=>e.classList.add('bad'));return}out.push({q:r.q,a:r.a,b:r.b})});
+  out.sort((x,y)=>x.a<y.a?-1:1);for(let i=1;i<out.length;i++)if(out[i].a<=out[i-1].b){bad=bad||out[i-1].q+' and '+out[i].q+' overlap.'}
+  if(bad){$('qEdMsg').textContent=bad;return}
+  const o=qGet();if(out.length)o[DI.key]=out;else delete o[DI.key];const ok=qSet(o);
+  load(DI.key);render();$('qEdReset').hidden=!QMINE;$('qEdMsg').textContent=ok?(out.length?'Saved. The Quarter view now uses your dates.':'Cleared.'):'This browser won’t let the page save. Try a regular (not private) tab.'};
+$('qEdReset').onclick=()=>{const o=qGet();delete o[DI.key];qSet(o);load(DI.key);render();qEdOpen();$('qEdMsg').textContent='Back to '+DI.short+'’s dates.'};
 // your dates storage: account (db) when available, else this browser
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem('rr-dates')||'[]')}catch(e){return []}};
 const lsSet=()=>{try{localStorage.setItem('rr-dates',JSON.stringify(mine))}catch(e){}};
@@ -561,6 +604,7 @@ $('pick').onchange=e=>{if(e.target.value)go(e.target.value)};
 const boardOn=()=>st.board&&innerWidth>=900;
 function applyBoard(){const r=document.documentElement,on=boardOn();r.classList.toggle('board',on);K=on?Math.max(1.15,Math.min(2.4,innerWidth/1700)):1;r.style.zoom=on?K:'';$('board').setAttribute('aria-pressed',st.board);lastW=0;render()}
 $('board').onclick=()=>{st.board=!st.board;save();applyBoard()};
+$('cbBtn').onclick=()=>{CB=!CB;try{localStorage.setItem('rr-cb',CB?'1':'0')}catch(e){}load(DI.key);render();list()};
 let preLand=null;
 const onLand=()=>{if(LAND.matches){if(preLand===null){preLand=st.view;if(QS.length)st.view='quarter'}}else if(preLand!==null){st.view=preLand;preLand=null}lastW=0;render()};
 try{LAND.addEventListener('change',onLand)}catch(e){LAND.addListener&&LAND.addListener(onLand)}
