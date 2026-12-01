@@ -214,6 +214,16 @@ h3{font-size:16px;margin:16px 0 6px}
 .nav button{padding:0 12px}
 }
 #marks[hidden],.lab[hidden]{display:none}
+.chart .qbox{--ink:#0d1b4b;--soft:#4a5577;--card:#f5f6fa;--bg:#fff;--line:#dfe2ec;color-scheme:light;margin:10px 4px 4px;padding:6px 14px;border-radius:10px;color:var(--ink)}
+.chart .qbox summary{font-size:15px;min-height:36px}
+.legend{gap:4px 12px;font-size:12px;padding:2px 4px}
+.legend i{width:14px;height:9px;margin-right:5px}
+.src{font-size:12px;line-height:1.4}
+.foot{margin-top:6px;gap:8px 16px}
+.rr{width:clamp(40px,3.2vw,64px)}
+@media(max-width:600px){.legend{display:grid;grid-template-columns:repeat(3,max-content);gap:2px 12px;font-size:11.5px}.src{font-size:11px}.rr{width:38px}}
+@media (orientation:landscape) and (max-height:540px){.rr{width:34px}}
+.board .legend{font-size:13px}
 </style>
 <div class="wrap" id="app">
   <div class="top">
@@ -266,6 +276,12 @@ h3{font-size:16px;margin:16px 0 6px}
   <div class="chart">
     <div class="qs" id="qs"></div>
     <div id="rows"></div>
+    <details class="panel qbox" id="qEd">
+    <summary><span class="qsum-t">Quarters · <span id="qEdName"></span></span><span class="qsum-s" id="qEdState"></span><span class="qsum-c" aria-hidden="true">▾</span></summary>
+    <p class="hint" id="qEdHint"></p>
+    <div class="qends" id="qEdQ"></div>
+    <div class="rowb"><button id="qEdSave" class="now">Save quarters</button> <button id="qEdReset">Reset to school’s dates</button> <span class="msg" id="qEdMsg"></span></div>
+  </details>
     <div class="foot">
       <div>
         <div class="legend" id="legend"></div>
@@ -297,12 +313,6 @@ h3{font-size:16px;margin:16px 0 6px}
     <div class="qgrid" id="fxQ"></div>
     <div class="rowb"><button id="fxSave" class="now">Save changes</button> <span class="msg" id="fxMsg"></span></div>
   </section>
-  <details class="panel qbox" id="qEd">
-    <summary><span class="qsum-t">Quarters · <span id="qEdName"></span></span><span class="qsum-s" id="qEdState"></span><span class="qsum-c" aria-hidden="true">▾</span></summary>
-    <p class="hint" id="qEdHint"></p>
-    <div class="qends" id="qEdQ"></div>
-    <div class="rowb"><button id="qEdSave" class="now">Save quarters</button> <button id="qEdReset">Reset to school’s dates</button> <span class="msg" id="qEdMsg"></span></div>
-  </details>
   <section class="mine-box" hidden>
     <div class="mine-head"><h2>Your dates</h2><span class="saved" id="saved"></span></div>
     <form id="addF" class="addf">
