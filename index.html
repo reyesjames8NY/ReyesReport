@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reyes Report · School Year Today</title>
+<title>Reyes Report™ · School Year Today</title>
 <meta name="description" content="See where you are in the school year: every school day as a bar, days off in gold, and today pinned. From the Reyes Report.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -224,6 +224,11 @@ h3{font-size:16px;margin:16px 0 6px}
 @media(max-width:600px){.legend{display:grid;grid-template-columns:repeat(3,max-content);gap:2px 12px;font-size:11.5px}.src{font-size:11px}.rr{width:38px}}
 @media (orientation:landscape) and (max-height:540px){.rr{width:34px}}
 .board .legend{font-size:13px}
+.tm{font-size:.38em;font-weight:600;vertical-align:1.3em;margin-left:.08em;letter-spacing:0}
+.legal{margin:18px 4px 4px;color:var(--soft);font-size:11.5px;line-height:1.45;text-align:center}
+.legal p{margin:0}
+.board .legal{margin-top:8px;font-size:11px}
+@media (orientation:landscape) and (max-height:540px){.legal{display:none}}
 </style>
 <div class="wrap" id="app">
   <div class="top">
@@ -239,7 +244,7 @@ h3{font-size:16px;margin:16px 0 6px}
         </div>
       </details>
       <div class="unv" id="unv" hidden><b>Unverified calendar.</b> <span id="unvTxt"></span> <button id="unvOk">Looks right, mark verified</button> <button id="unvFix">Fix dates</button></div>
-      <h1 id="h1">School Year Elevation Profile</h1>
+      <h1 id="h1">School Year Elevation Profile<sup class="tm">™</sup></h1>
       <p class="sub" id="sub"></p>
       <details class="chk" id="chk" hidden><summary>Not yet verified</summary><p id="chkTxt"></p></details>
     </div>
@@ -323,6 +328,10 @@ h3{font-size:16px;margin:16px 0 6px}
     </form>
     <ul class="mlist" id="mList"></ul>
   </section>
+  <footer class="legal">
+    <p>Calendar data is for reference only. Check your district’s official calendar.</p>
+    <p>© 2026 J.J. Reyes. Reyes Report™ and School Year Elevation Profile™ are trademarks of J.J. Reyes. All rights reserved.</p>
+  </footer>
 </div>
 <script src="districts.js?v=20261201b"></script>
 <script>
@@ -375,7 +384,7 @@ function load(key){
   TOTAL=n;HALF=Math.max(1,Math.floor(n/2));HALFD=(days.find(d=>d.n===HALF)||{s:START}).s;
   QS.forEach(q=>q.n=cnt(q.a,q.b));setPal();if(typeof qEdFill==='function'&&$('qEdQ'))qEdFill();
   document.documentElement.style.setProperty('--brand',DI.card);
-  $('h1').innerHTML=esc(DI.short)+' 2026–27 School Year Elevation Profile<br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
+  $('h1').innerHTML=esc(DI.short)+' 2026–27 School Year Elevation Profile<sup class="tm">™</sup><br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
   $('chk').hidden=!DI.check;$('chkTxt').textContent=DI.check||'';
   $('distName').textContent=DI.name+', '+DI.state;
   $('sub').textContent='Each column is one day. '+TOTAL+' student days, '+fMD.format(D(START))+', 2026 to '+fMD.format(D(END))+', 2027.';
