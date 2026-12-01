@@ -65,5 +65,13 @@ window.RR_DISTRICTS = {
   qs:[],
   wc:['#cfd3da','#e3d9f2','#bda5e0','#8d62c7','#5e3398','#321657'],offC:'#e0a80d',offInk:'#8a6500',ink:'#321657',card:'#321657',logo:'purple',
   check:'Dates come from a public calendar listing (the district’s own PDF couldn’t be read) and haven’t been checked yet. School colors are a best guess.',
-  src:'Source: Poughkeepsie City SD 2026–27 dates as listed on calendarstates.com. Half days and early-release days count as school days. Quarter dates not added yet.'}
+  src:'Source: Poughkeepsie City SD 2026–27 dates as listed on calendarstates.com. Half days and early-release days count as school days. Quarter dates not added yet.'},
+
+ cornwall:{name:'Cornwall Central SD',short:'Cornwall',state:'NY',zips:['12518','12520','12553'],edition:'Dragons Edition',
+  start:'2026-09-02',end:'2027-06-25',
+  off:{'2026-09-07':'Labor Day','2026-09-21':'Yom Kippur','2026-10-12':'Indigenous Peoples’ Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2026-11-24':'P/T Conf. Day','2027-01-18':'MLK Day','2027-04-22':'Passover','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-23','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Winter Recess'],['2027-03-26','2027-04-02','Spring Recess'],['2027-05-28','2027-05-31','Memorial Day Wknd']],
+  qs:[],
+  wc:['#cfd3da','#d4ead8','#93c9a0','#3f9a57','#1c6b34','#0c3d1c'],offC:'#d4a017',offInk:'#7d5c00',ink:'#0c3d1c',card:'#0c3d1c',logo:'navy',
+  src:'Source: Cornwall CSD 2026–27 Student Calendar (re-adopted by BOE 7/16/2026). 180 student days (184 including 4 conference days). Half days and Regents days count as school days. Quarter dates not listed.'}
 };
