@@ -1,0 +1,47 @@
+// Reyes Report: school district calendars.
+// To add a district, copy one block, change the dates, and upload this file to GitHub.
+//   start / end   first and last day students attend (YYYY-MM-DD)
+//   off           single days off: 'YYYY-MM-DD':'Name'
+//   recess        stretches off: ['first day','last day','Name'] (weekends are skipped)
+//   qs            marking periods, or [] if unknown
+window.RR_DISTRICTS = {
+ necsd:{name:'Newburgh Enlarged City SD',short:'NECSD',state:'NY',zips:['12550','12551','12552','12553','12584'],edition:'Goldback Edition',
+  start:'2026-09-03',end:'2027-06-25',
+  off:{'2026-09-07':'Labor Day','2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-11':'Veterans Day','2026-11-25':'Conf. Day','2026-11-26':'Thanksgiving','2026-11-27':'Thanksgiving','2027-01-18':'MLK Day','2027-03-10':'Eid al-Fitr','2027-04-23':'Conference Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth','2027-03-26':'Spring Recess'},
+  recess:[['2026-12-24','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Mid-Winter Recess'],['2027-03-29','2027-04-02','Spring Recess']],
+  qs:[{q:'Q1',a:'2026-09-03',b:'2026-11-06'},{q:'Q2',a:'2026-11-07',b:'2027-01-29'},{q:'Q3',a:'2027-01-30',b:'2027-04-16'},{q:'Q4',a:'2027-04-17',b:'2027-06-25'}],
+  wc:['#cfd3da','#c9d2ee','#93a6d8','#4a67b8','#22398a','#0d1b4b'],offC:'#b89b5e',offInk:'#7a6328',ink:'#0d1b4b',card:'#0d1b4b',logo:'navy',
+  src:'Source: NECSD 2026–27 calendar (BOE approved 3/24/2026). Half days and Regents days count as school days. Quarters (grades 6–12) from the district gradebook term dates.'},
+
+ mw:{name:'Monroe-Woodbury CSD',short:'Monroe-Woodbury',state:'NY',zips:['10950','10949','10930','10917'],edition:'Crusaders Edition',
+  start:'2026-09-02',end:'2027-06-25',
+  off:{'2026-09-07':'Labor Day','2026-09-11':'Rosh Hashanah','2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-03-26':'Conf. Day','2027-04-22':'Passover','2027-05-18':'Conf. Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Mid-Winter Break'],['2027-03-29','2027-04-02','Spring Recess']],
+  qs:[],
+  wc:['#cfd3da','#e0d5f0','#b9a0dc','#8a5cc0','#5b2d91','#2b1150'],offC:'#1a1a1a',offInk:'#1a1a1a',ink:'#2b1150',card:'#2b1150',logo:'purple',
+  src:'Source: Monroe-Woodbury CSD 2026–27 student calendar (BOE approved 2/25/2026, revised 4/8/2026). Regents and Rating Day (6/25) count as school days. Quarter dates not added yet.'},
+
+ beacon:{name:'Beacon City SD',short:'Beacon',state:'NY',zips:['12508'],edition:'Bulldogs Edition',
+  start:'2026-09-08',end:'2027-06-24',
+  off:{'2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-02-15':'Presidents’ Day','2027-03-10':'Eid al-Fitr','2027-04-16':'No students','2027-05-28':'Memorial Day Recess','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-26','Spring Recess']],
+  qs:[],
+  wc:['#cfd3da','#cfe0f5','#8fb5e3','#3f7cc4','#1d4f94','#0a2d5c'],offC:'#e0a80d',offInk:'#8a6500',ink:'#0a2d5c',card:'#0a2d5c',logo:'navy',
+  src:'Source: Beacon City SD 2026–27 dates as listed on nyschoolcalendar.com; November checked against beaconk12.org. 182 student days. Half days count as school days. Quarter dates not added yet.'},
+
+ arlington:{name:'Arlington Central SD',short:'Arlington',state:'NY',zips:['12603','12601','12540','12569','12578','12585','12538','12524','12564','12533'],edition:'Admirals Edition',
+  start:'2026-09-08',end:'2027-06-24',
+  off:{'2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-02-15':'Presidents’ Day','2027-04-30':'Supt. Conf. Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-29','Spring Recess'],['2027-05-28','2027-05-28','Memorial Day Recess']],
+  qs:[],
+  wc:['#cfd3da','#f0d6dc','#d998a6','#a8455a','#7a1f33','#4a0f1e'],offC:'#d4a017',offInk:'#7d5c00',ink:'#4a0f1e',card:'#4a0f1e',logo:'navy',
+  src:'Source: Arlington CSD 2026–27 school calendar (BOE approved 3/24/2026), 182 student days. Half days and Regents days count as school days. Quarter dates not added yet.'},
+
+ fprep:{name:'Fairfield College Preparatory School',short:'Fairfield Prep',state:'CT',zips:['06824','06825','06890'],edition:'Jesuits Edition',
+  start:'2026-09-02',end:'2027-06-09',
+  off:{'2026-09-04':'Fairfield U Move In','2026-09-07':'Labor Day','2026-10-12':'Fall Holiday','2026-11-23':'Parent Conf.','2026-11-24':'Faculty PD','2027-01-04':'Exam Makeup / PD','2027-01-18':'MLK Day','2027-03-26':'Good Friday','2027-03-29':'Easter Monday','2027-04-19':'Faculty PD','2027-05-28':'Graduation','2027-05-31':'Memorial Day'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-21','2027-01-01','Christmas Break'],['2027-02-15','2027-02-19','February Vacation'],['2027-04-12','2027-04-16','April Vacation']],
+  qs:[],
+  wc:['#cfd3da','#f5d0d0','#e48f8f','#c8282e','#9b111e','#5c0a12'],offC:'#7d7d7d',offInk:'#4a4a4a',ink:'#5c0a12',card:'#5c0a12',logo:'navy',
+  src:'Source: Fairfield Prep 2026–27 Important Dates (updated 3/8/2026). Semester and final exam days count as school days; last day of classes 6/4, finals 6/7–6/9. Seniors finish 5/21. Junior Retreat (12/4, juniors only) not shown.'}
+};
