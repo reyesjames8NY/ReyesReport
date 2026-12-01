@@ -84,6 +84,12 @@ input,select,textarea{font:16px Inter,sans-serif;border:1px solid var(--line);bo
 .msg{font-size:14px;color:var(--soft);margin:0}
 .hits{display:flex;flex-wrap:wrap;gap:6px}
 .hits:empty{display:none}
+.beta{display:inline-block;vertical-align:.35em;margin-left:.45em;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 8px}
+.chk{margin:8px 0 0;display:block;width:fit-content;max-width:100%;background:#fff4d6;color:#5a4300;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4}
+.chk b{font-weight:700}
+.chk[hidden]{display:none}
+.board .chk{display:none}
+.board .beta{font-size:10px}
 .unv[hidden],.panel[hidden],.qs[hidden],#addD [hidden]{display:none!important}
 .unv{margin-top:12px;background:#fff4d6;color:#5a4300;border-radius:10px;padding:8px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .unv button{background:#fff;border-color:#e6cf8f;color:#5a4300}
@@ -221,6 +227,7 @@ h3{font-size:16px;margin:16px 0 6px}
       <div class="unv" id="unv" hidden><b>Unverified calendar.</b> <span id="unvTxt"></span> <button id="unvOk">Looks right, mark verified</button> <button id="unvFix">Fix dates</button></div>
       <h1 id="h1">Elevation Profile</h1>
       <p class="sub" id="sub"></p>
+      <p class="chk" id="chk" hidden><b>Not yet verified.</b> <span id="chkTxt"></span></p>
     </div>
     <div class="today" aria-live="polite">
       <div class="tmain"><div class="date"><span class="dot"></span><span id="tDate">Today</span></div><div class="big" id="tBig">Day –</div></div>
@@ -303,7 +310,7 @@ h3{font-size:16px;margin:16px 0 6px}
     <ul class="mlist" id="mList"></ul>
   </section>
 </div>
-<script src="districts.js?v=20261201"></script>
+<script src="districts.js?v=20261201b"></script>
 <script>
 {
 const D=s=>new Date(s+'T00:00:00Z'),S=d=>d.toISOString().slice(0,10);
@@ -354,10 +361,11 @@ function load(key){
   TOTAL=n;HALF=Math.max(1,Math.floor(n/2));HALFD=(days.find(d=>d.n===HALF)||{s:START}).s;
   QS.forEach(q=>q.n=cnt(q.a,q.b));setPal();if(typeof qEdFill==='function'&&$('qEdQ'))qEdFill();
   document.documentElement.style.setProperty('--brand',DI.card);
-  $('h1').innerHTML=esc(DI.short)+' 2026–27 Elevation Profile<br>'+esc(DI.edition);
+  $('h1').innerHTML=esc(DI.short)+' 2026–27 Elevation Profile<br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
+  $('chk').hidden=!DI.check;$('chkTxt').textContent=DI.check||'';
   $('distName').textContent=DI.name+', '+DI.state;
   $('sub').textContent='Each column is one day. '+TOTAL+' student days, '+fMD.format(D(START))+', 2026 to '+fMD.format(D(END))+', 2027.';
-  $('src').textContent=DI.src+(QMINE?' Quarters: your own dates, saved on this device.':'')+' Updates itself each day, New York time.';$('qEdBtn').classList.toggle('on',QMINE);$('qEdBtn').textContent=QMINE?'✎ Your quarters':'✎ Quarters';
+  $('src').textContent=DI.src+(DI.check?' Not yet verified.':'')+(QMINE?' Quarters: your own dates, saved on this device.':'')+' Updates itself each day, New York time.';$('qEdBtn').classList.toggle('on',QMINE);$('qEdBtn').textContent=QMINE?'✎ Your quarters':'✎ Quarters';
   $('rr').src=LOGOS[DI.logo];
   $('unv').hidden=DI.status!=='unverified';
   if(DI.status==='unverified')$('unvTxt').textContent='Claude built this from an uploaded calendar'+(DI.stated&&DI.stated!==TOTAL?' and counts '+TOTAL+' student days, but the calendar says '+DI.stated+'. ':'. ')+'Check the days off before relying on it.';
@@ -510,7 +518,7 @@ function fillDist(){
   const s=$('stSel').value||DI.state;
   $('stSel').innerHTML=STATES.map(x=>'<option value="'+x+'"'+(x===s?' selected':'')+'>'+x+(LIVEST.includes(x)?'':' (coming soon)')+'</option>').join('');
   const live=Object.values(DISTRICTS).filter(d=>d.state===s);
-  $('dSel').innerHTML=(live.some(d=>d.key===st.dist)?'':'<option value="" disabled selected>Choose a school…</option>')+live.map(d=>'<option value="'+d.key+'"'+(d.key===st.dist?' selected':'')+'>'+esc(d.name)+'</option>').join('')+((SOON[s]||[]).length?'<optgroup label="Calendar coming soon">'+SOON[s].map(n=>'<option disabled>'+esc(n)+'</option>').join('')+'</optgroup>':'')+(SAMPLE?'<option value="+add">＋ Add another district…</option>':'<option value="+add">＋ Your district? (coming soon)</option>')+(live.length?'':'<option disabled selected>No districts yet</option>');
+  $('dSel').innerHTML=(live.some(d=>d.key===st.dist)?'':'<option value="" disabled selected>Choose a school…</option>')+live.map(d=>'<option value="'+d.key+'"'+(d.key===st.dist?' selected':'')+'>'+esc(d.name)+(d.check?' (not yet verified)':'')+'</option>').join('')+((SOON[s]||[]).length?'<optgroup label="Calendar coming soon">'+SOON[s].map(n=>'<option disabled>'+esc(n)+'</option>').join('')+'</optgroup>':'')+(SAMPLE?'<option value="+add">＋ Add another district…</option>':'<option value="+add">＋ Your district? (coming soon)</option>')+(live.length?'':'<option disabled selected>No districts yet</option>');
 }
 function pick(k){st.dist=k;save();$('qEdMsg').textContent='';$('distBox').open=false;load(k);fillDist();render()}
 $('stSel').onchange=()=>{fillDist();$('distMsg').textContent=LIVEST.includes($('stSel').value)?'':'Districts in '+$('stSel').value+' are coming soon.'};

@@ -4,6 +4,8 @@
 //   off           single days off: 'YYYY-MM-DD':'Name'
 //   recess        stretches off: ['first day','last day','Name'] (weekends are skipped)
 //   qs            marking periods, or [] if unknown
+//   check         optional: a short note shown on the page until you've confirmed this school's dates and colors.
+//                 Delete the whole check:'...' line once it's verified.
 window.RR_DISTRICTS = {
  necsd:{name:'Newburgh Enlarged City SD',short:'NECSD',state:'NY',zips:['12550','12551','12552','12553','12584'],edition:'Goldback Edition',
   start:'2026-09-03',end:'2027-06-25',
@@ -27,6 +29,7 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-26','Spring Recess']],
   qs:[],
   wc:['#cfd3da','#cfe0f5','#8fb5e3','#3f7cc4','#1d4f94','#0a2d5c'],offC:'#e0a80d',offInk:'#8a6500',ink:'#0a2d5c',card:'#0a2d5c',logo:'navy',
+  check:'Dates come from a public calendar listing and haven’t been checked against Beacon’s official calendar yet.',
   src:'Source: Beacon City SD 2026–27 dates as listed on nyschoolcalendar.com; November checked against beaconk12.org. 182 student days. Half days count as school days. Quarter dates not added yet.'},
 
  arlington:{name:'Arlington Central SD',short:'Arlington',state:'NY',zips:['12603','12601','12540','12569','12578','12585','12538','12524','12564','12533'],edition:'Admirals Edition',
@@ -43,6 +46,7 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-21','2027-01-01','Christmas Break'],['2027-02-15','2027-02-19','February Vacation'],['2027-04-12','2027-04-16','April Vacation']],
   qs:[],
   wc:['#cfd3da','#f5d0d0','#e48f8f','#c8282e','#9b111e','#5c0a12'],offC:'#7d7d7d',offInk:'#4a4a4a',ink:'#5c0a12',card:'#5c0a12',logo:'navy',
+  check:'Dates haven’t been double-checked against Fairfield Prep’s official calendar yet, and the school colors are a best guess.',
   src:'Source: Fairfield Prep 2026–27 Important Dates (updated 3/8/2026). Semester and final exam days count as school days; last day of classes 6/4, finals 6/7–6/9. Seniors finish 5/21. Junior Retreat (12/4, juniors only) not shown.'},
 
  ulsterboces:{name:'Ulster BOCES',short:'Ulster BOCES',state:'NY',zips:['12561','12401','12466'],edition:'Ulster County Edition',
@@ -51,5 +55,15 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-26','Spring Recess']],
   qs:[],
   wc:['#cfd3da','#cdeae4','#86cbbd','#2f9c87','#16705f','#0b3f36'],offC:'#e0a80d',offInk:'#8a6500',ink:'#0b3f36',card:'#0b3f36',logo:'navy',
-  src:'Source: Ulster BOCES 2026–27 School Calendar (revised 3/25/2026). Half days, Regents and exam days count as school days. Holiday names added by Reyes Report (the calendar says only “School Closed”). Quarter dates not listed.'}
+  check:'Dates haven’t been double-checked against Ulster BOCES’s official calendar yet, and the school colors are a best guess.',
+  src:'Source: Ulster BOCES 2026–27 School Calendar (revised 3/25/2026). Half days, Regents and exam days count as school days. Holiday names added by Reyes Report (the calendar says only “School Closed”). Quarter dates not listed.'},
+
+ poughkeepsie:{name:'Poughkeepsie City SD',short:'Poughkeepsie',state:'NY',zips:['12601'],edition:'Pioneers Edition',
+  start:'2026-09-08',end:'2027-06-24',
+  off:{'2026-10-12':'Columbus Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-02-15':'Presidents’ Day','2027-04-16':'Supt. Conf. Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-29','Spring Break']],
+  qs:[],
+  wc:['#cfd3da','#e3d9f2','#bda5e0','#8d62c7','#5e3398','#321657'],offC:'#e0a80d',offInk:'#8a6500',ink:'#321657',card:'#321657',logo:'purple',
+  check:'Dates come from a public calendar listing (the district’s own PDF couldn’t be read) and haven’t been checked yet. School colors are a best guess.',
+  src:'Source: Poughkeepsie City SD 2026–27 dates as listed on calendarstates.com. Half days and early-release days count as school days. Quarter dates not added yet.'}
 };
