@@ -43,5 +43,13 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-21','2027-01-01','Christmas Break'],['2027-02-15','2027-02-19','February Vacation'],['2027-04-12','2027-04-16','April Vacation']],
   qs:[],
   wc:['#cfd3da','#f5d0d0','#e48f8f','#c8282e','#9b111e','#5c0a12'],offC:'#7d7d7d',offInk:'#4a4a4a',ink:'#5c0a12',card:'#5c0a12',logo:'navy',
-  src:'Source: Fairfield Prep 2026–27 Important Dates (updated 3/8/2026). Semester and final exam days count as school days; last day of classes 6/4, finals 6/7–6/9. Seniors finish 5/21. Junior Retreat (12/4, juniors only) not shown.'}
+  src:'Source: Fairfield Prep 2026–27 Important Dates (updated 3/8/2026). Semester and final exam days count as school days; last day of classes 6/4, finals 6/7–6/9. Seniors finish 5/21. Junior Retreat (12/4, juniors only) not shown.'},
+
+ ulsterboces:{name:'Ulster BOCES',short:'Ulster BOCES',state:'NY',zips:['12561','12401','12466'],edition:'Ulster County Edition',
+  start:'2026-09-08',end:'2027-06-24',
+  off:{'2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-02-15':'Presidents’ Day','2027-04-30':'Conf. Day','2027-05-31':'Memorial Day'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-26','Spring Recess']],
+  qs:[],
+  wc:['#cfd3da','#cdeae4','#86cbbd','#2f9c87','#16705f','#0b3f36'],offC:'#e0a80d',offInk:'#8a6500',ink:'#0b3f36',card:'#0b3f36',logo:'navy',
+  src:'Source: Ulster BOCES 2026–27 School Calendar (revised 3/25/2026). Half days, Regents and exam days count as school days. Holiday names added by Reyes Report (the calendar says only “School Closed”). Quarter dates not listed.'}
 };
