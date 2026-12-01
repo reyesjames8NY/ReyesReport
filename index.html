@@ -270,7 +270,7 @@ h3{font-size:16px;margin:16px 0 6px}
     <ul class="mlist" id="mList"></ul>
   </section>
 </div>
-<script src="districts.js"></script>
+<script src="districts.js?v=20261201"></script>
 <script>
 {
 const D=s=>new Date(s+'T00:00:00Z'),S=d=>d.toISOString().slice(0,10);
@@ -463,11 +463,11 @@ function fillDist(){
   const s=$('stSel').value||DI.state;
   $('stSel').innerHTML=STATES.map(x=>'<option value="'+x+'"'+(x===s?' selected':'')+'>'+x+(LIVEST.includes(x)?'':' (coming soon)')+'</option>').join('');
   const live=Object.values(DISTRICTS).filter(d=>d.state===s);
-  $('dSel').innerHTML=live.map(d=>'<option value="'+d.key+'"'+(d.key===st.dist?' selected':'')+'>'+esc(d.name)+'</option>').join('')+((SOON[s]||[]).length?'<optgroup label="Calendar coming soon">'+SOON[s].map(n=>'<option disabled>'+esc(n)+'</option>').join('')+'</optgroup>':'')+(SAMPLE?'<option value="+add">＋ Add another district…</option>':'<option value="+add">＋ Your district? (coming soon)</option>')+(live.length?'':'<option disabled selected>No districts yet</option>');
+  $('dSel').innerHTML=(live.some(d=>d.key===st.dist)?'':'<option value="" disabled selected>Choose a school…</option>')+live.map(d=>'<option value="'+d.key+'"'+(d.key===st.dist?' selected':'')+'>'+esc(d.name)+'</option>').join('')+((SOON[s]||[]).length?'<optgroup label="Calendar coming soon">'+SOON[s].map(n=>'<option disabled>'+esc(n)+'</option>').join('')+'</optgroup>':'')+(SAMPLE?'<option value="+add">＋ Add another district…</option>':'<option value="+add">＋ Your district? (coming soon)</option>')+(live.length?'':'<option disabled selected>No districts yet</option>');
 }
 function pick(k){st.dist=k;save();$('distBox').open=false;load(k);fillDist();render()}
 $('stSel').onchange=()=>{fillDist();$('distMsg').textContent=LIVEST.includes($('stSel').value)?'':'Districts in '+$('stSel').value+' are coming soon.'};
-$('dSel').onchange=e=>{if(e.target.value==='+add'){openAdd('',$('stSel').value);fillDist();return}pick(e.target.value);$('distMsg').textContent=''};
+$('dSel').onchange=e=>{if(!e.target.value)return;if(e.target.value==='+add'){openAdd('',$('stSel').value);fillDist();return}pick(e.target.value);$('distMsg').textContent=''};
 function openAdd(name,state){$('addD').hidden=false;$('addDF').querySelectorAll('label,#adGo').forEach(x=>x.hidden=!SAMPLE);$('adHint').hidden=!SAMPLE;$('adName').value=name||'';$('adState').innerHTML=ALLST.map(s=>'<option'+(s===(state||'NY')?' selected':'')+'>'+s+'</option>').join('');$('adMsg').textContent=SAMPLE?'':'Adding your own district is coming soon to Reyes Report. Right now the site has '+Object.values(DISTRICTS).map(d=>d.short).join(', ')+'.';$('distBox').open=false;$('addD').scrollIntoView({behavior:'smooth',block:'start'})}
 $('addX').onclick=()=>{$('addD').hidden=true};
 $('zipHits').onclick=e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.k;if(k)pick(k);else openAdd(t.dataset.n,t.dataset.s)};
