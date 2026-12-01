@@ -85,8 +85,12 @@ input,select,textarea{font:16px Inter,sans-serif;border:1px solid var(--line);bo
 .hits{display:flex;flex-wrap:wrap;gap:6px}
 .hits:empty{display:none}
 .beta{display:inline-block;vertical-align:.35em;margin-left:.45em;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 8px}
-.chk{margin:8px 0 0;display:block;width:fit-content;max-width:100%;background:#fff4d6;color:#5a4300;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4}
-.chk b{font-weight:700}
+.chk{margin:8px 0 0;font-size:13px;line-height:1.4;color:#5a4300;max-width:640px}
+.chk summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;background:#fff4d6;border:1px solid #ecd58f;border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;min-height:28px}
+.chk summary::-webkit-details-marker{display:none}
+.chk summary::after{content:'ⓘ';font-weight:400;opacity:.7}
+.chk[open] summary::after{content:'×'}
+.chk p{margin:6px 0 0;background:#fff4d6;border-radius:8px;padding:6px 10px}
 .chk[hidden]{display:none}
 .board .chk{display:none}
 .board .beta{font-size:10px}
@@ -225,9 +229,9 @@ h3{font-size:16px;margin:16px 0 6px}
         </div>
       </details>
       <div class="unv" id="unv" hidden><b>Unverified calendar.</b> <span id="unvTxt"></span> <button id="unvOk">Looks right, mark verified</button> <button id="unvFix">Fix dates</button></div>
-      <h1 id="h1">Elevation Profile</h1>
+      <h1 id="h1">School Year Elevation Profile</h1>
       <p class="sub" id="sub"></p>
-      <p class="chk" id="chk" hidden><b>Not yet verified.</b> <span id="chkTxt"></span></p>
+      <details class="chk" id="chk" hidden><summary>Not yet verified</summary><p id="chkTxt"></p></details>
     </div>
     <div class="today" aria-live="polite">
       <div class="tmain"><div class="date"><span class="dot"></span><span id="tDate">Today</span></div><div class="big" id="tBig">Day –</div></div>
@@ -361,7 +365,7 @@ function load(key){
   TOTAL=n;HALF=Math.max(1,Math.floor(n/2));HALFD=(days.find(d=>d.n===HALF)||{s:START}).s;
   QS.forEach(q=>q.n=cnt(q.a,q.b));setPal();if(typeof qEdFill==='function'&&$('qEdQ'))qEdFill();
   document.documentElement.style.setProperty('--brand',DI.card);
-  $('h1').innerHTML=esc(DI.short)+' 2026–27 Elevation Profile<br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
+  $('h1').innerHTML=esc(DI.short)+' 2026–27 School Year Elevation Profile<br>'+esc(DI.edition)+'<span class="beta" title="Reyes Report is new and still growing">Beta</span>';
   $('chk').hidden=!DI.check;$('chkTxt').textContent=DI.check||'';
   $('distName').textContent=DI.name+', '+DI.state;
   $('sub').textContent='Each column is one day. '+TOTAL+' student days, '+fMD.format(D(START))+', 2026 to '+fMD.format(D(END))+', 2027.';
