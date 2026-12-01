@@ -73,5 +73,21 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-23','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Winter Recess'],['2027-03-26','2027-04-02','Spring Recess'],['2027-05-28','2027-05-31','Memorial Day Wknd']],
   qs:[],
   wc:['#cfd3da','#d4ead8','#93c9a0','#3f9a57','#1c6b34','#0c3d1c'],offC:'#d4a017',offInk:'#7d5c00',ink:'#0c3d1c',card:'#0c3d1c',logo:'navy',
-  src:'Source: Cornwall CSD 2026–27 Student Calendar (re-adopted by BOE 7/16/2026). 180 student days (184 including 4 conference days). Half days and Regents days count as school days. Quarter dates not listed.'}
+  src:'Source: Cornwall CSD 2026–27 Student Calendar (re-adopted by BOE 7/16/2026). 180 student days (184 including 4 conference days). Half days and Regents days count as school days. Quarter dates not listed.'},
+
+ middletown:{name:'Middletown City SD',short:'Middletown',state:'NY',zips:['10940','10941'],edition:'Middie Bears Edition',
+  start:'2026-09-03',end:'2027-06-25',
+  off:{'2026-09-07':'Labor Day','2026-09-21':'Yom Kippur','2026-10-12':'Indigenous Peoples’ Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-03-09':'Eid al-Fitr','2027-04-22':'Passover','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-26','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Mid-Winter Recess'],['2027-03-26','2027-04-02','Spring Recess']],
+  qs:[{q:'Q1',a:'2026-09-03',b:'2026-11-13'},{q:'Q2',a:'2026-11-14',b:'2027-01-29'},{q:'Q3',a:'2027-01-30',b:'2027-04-16'},{q:'Q4',a:'2027-04-17',b:'2027-06-25'}],
+  wc:['#cfd3da','#d3e2f7','#94b8ea','#3f7fd6','#1a54a8','#0b2c63'],offC:'#8a8f99',offInk:'#4a4f59',ink:'#0b2c63',card:'#0b2c63',logo:'navy',
+  src:'Source: Middletown City SD 2026–27 Academic Calendar. 182 school days (185 including 3 conference days). Shortened sessions and Regents days count as school days. Quarters are the district’s marking periods.'},
+
+ carmel:{name:'Carmel Central SD',short:'Carmel',state:'NY',zips:['10512'],edition:'Rams Edition',
+  start:'2026-09-02',end:'2027-06-25',
+  off:{'2026-09-07':'Labor Day','2026-09-21':'Yom Kippur','2026-10-12':'Indigenous Peoples’ Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-03-10':'Eid / Supt. Conf. Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-26','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Holiday Recess'],['2027-02-15','2027-02-19','Winter Recess'],['2027-03-22','2027-03-26','Spring Recess'],['2027-04-22','2027-04-23','Passover']],
+  qs:[],
+  wc:['#cfd3da','#cfdcf3','#8fb0e6','#3a72d0','#034cb2','#022a66'],offC:'#cc0022',offInk:'#9a0019',ink:'#022a66',card:'#022a66',logo:'navy',
+  src:'Source: Carmel CSD 2026–27 School Calendar (adopted 2/10/2026), 184 student days. Half days count as school days. Spring Recess may change, per the district. Quarter dates not listed.'}
 };
