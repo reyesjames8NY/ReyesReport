@@ -89,5 +89,21 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-26','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Holiday Recess'],['2027-02-15','2027-02-19','Winter Recess'],['2027-03-22','2027-03-26','Spring Recess'],['2027-04-22','2027-04-23','Passover']],
   qs:[],
   wc:['#cfd3da','#cfdcf3','#8fb0e6','#3a72d0','#034cb2','#022a66'],offC:'#cc0022',offInk:'#9a0019',ink:'#022a66',card:'#022a66',logo:'navy',
-  src:'Source: Carmel CSD 2026–27 School Calendar (adopted 2/10/2026), 184 student days. Half days count as school days. Spring Recess may change, per the district. Quarter dates not listed.'}
+  src:'Source: Carmel CSD 2026–27 School Calendar (adopted 2/10/2026), 184 student days. Half days count as school days. Spring Recess may change, per the district. Quarter dates not listed.'},
+
+ florida:{name:'Florida Union Free SD',short:'Florida UFSD',state:'NY',zips:['10921'],edition:'Spartans Edition',
+  start:'2026-09-03',end:'2027-06-24',
+  off:{'2026-09-07':'Labor Day','2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-03-17':'Conf. Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-26','2026-11-27','Thanksgiving'],['2026-12-23','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Winter Break'],['2027-03-26','2027-04-02','Spring Recess']],
+  qs:[],
+  wc:['#cfd3da','#cfdcf3','#8fb0e6','#3a72d0','#1a4c9c','#0b2a5c'],offC:'#e8740c',offInk:'#a34a00',ink:'#0b2a5c',card:'#0b2a5c',logo:'navy',
+  src:'Source: Florida UFSD 2026–27 Student Calendar (BOE adopted 2/19/2026), floridaufsd.org. Half days and Regents days count as school days. Make-up days, if needed, start 3/26. Quarter dates not listed.'},
+
+ wappingers:{name:'Wappingers Central SD',short:'Wappingers',state:'NY',zips:['12590','12533','12524','12537','12512'],edition:'Wappingers Edition',
+  start:'2026-09-08',end:'2027-06-24',
+  off:{'2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-02-15':'Presidents’ Day','2027-03-09':'Supt. Conf. Day','2027-06-18':'Juneteenth'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-29','Spring Recess'],['2027-05-28','2027-05-31','Memorial Day Wknd']],
+  qs:[],
+  wc:['#cfd3da','#d3ddf0','#93a9d8','#4a67b0','#223f87','#0d1f4d'],offC:'#c8282e',offInk:'#8f1a1f',ink:'#0d1f4d',card:'#0d1f4d',logo:'navy',
+  src:'Source: Wappingers CSD 2026–27 School Calendar (BOE approved 2/9/2026). 182 student days. Half days and Regents days count as school days. 4 emergency days built in; make-up days, if needed: 5/28, 3/29, 3/22, 3/23. Quarter dates not added yet.'}
 };
