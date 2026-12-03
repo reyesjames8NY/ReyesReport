@@ -114,5 +114,13 @@ window.RR_DISTRICTS = {
   qs:[{q:'Q1',a:'2026-08-12',b:'2026-10-08'},{q:'Q2',a:'2026-10-13',b:'2026-12-18'},{q:'Q3',a:'2027-01-05',b:'2027-03-12'},{q:'Q4',a:'2027-03-22',b:'2027-05-21'}],
   wc:['#cfd3da','#d3ddf0','#93a9d8','#4a67b0','#223f87','#0d1f4d'],offC:'#d4a017',offInk:'#7d5c00',ink:'#0d1f4d',card:'#0d1f4d',logo:'navy',
   check:'Dates are from the district’s official calendar. The colors and “LISD Edition” name are placeholders until a high school is picked.',
-  src:'Source: Lewisville ISD 2026–27 Academic Calendar (lisd.net). 174 student days (84 first semester, 90 second). Early release days (12/18, 5/21) count as school days. 3/29 is a bad weather make-up day: school is in session only if snow days are used. Quarters are the district’s nine-week grading periods.'}
+  src:'Source: Lewisville ISD 2026–27 Academic Calendar (lisd.net). 174 student days (84 first semester, 90 second). Early release days (12/18, 5/21) count as school days. 3/29 is a bad weather make-up day: school is in session only if snow days are used. Quarters are the district’s nine-week grading periods.'},
+
+ washingtonville:{name:'Washingtonville Central SD',short:'Washingtonville',state:'NY',zips:['10992','12577','12575'],edition:'Wizards Edition',nces:'3630030',
+  start:'2026-09-02',end:'2027-06-25',
+  off:{'2026-09-07':'Labor Day','2026-09-21':'Yom Kippur','2026-10-12':'Columbus Day','2026-11-03':'Supt. Conf. Day','2026-11-11':'Veterans Day','2027-01-18':'MLK Day','2027-04-22':'Passover','2027-04-23':'Conf. Day','2027-05-28':'Conf. Day','2027-05-31':'Memorial Day'},
+  recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-02-15','2027-02-19','Winter Break'],['2027-03-26','2027-04-02','Spring Recess']],
+  qs:[],
+  wc:['#cfd3da','#cfe0f5','#8fb5e3','#3f7cc4','#1d4f94','#0a2d5c'],offC:'#e0a80d',offInk:'#8a6500',ink:'#0a2d5c',card:'#0a2d5c',logo:'navy',
+  src:'Source: Washingtonville CSD 2026–27 Student Calendar (BOE approved 3/19/2026). 182 student days (186 incl. 4 conference days). Regents days and Rating Day (6/18) count as school days. Quarter dates not listed.'}
 };
