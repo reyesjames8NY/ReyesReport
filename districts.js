@@ -105,5 +105,14 @@ window.RR_DISTRICTS = {
   recess:[['2026-11-25','2026-11-27','Thanksgiving'],['2026-12-24','2027-01-01','Winter Recess'],['2027-03-22','2027-03-29','Spring Recess'],['2027-05-28','2027-05-31','Memorial Day Wknd']],
   qs:[],
   wc:['#cfd3da','#d3ddf0','#93a9d8','#4a67b0','#223f87','#0d1f4d'],offC:'#c8282e',offInk:'#8f1a1f',ink:'#0d1f4d',card:'#0d1f4d',logo:'navy',
-  src:'Source: Wappingers CSD 2026–27 School Calendar (BOE approved 2/9/2026). 182 student days. Half days and Regents days count as school days. 4 emergency days built in; make-up days, if needed: 5/28, 3/29, 3/22, 3/23. Quarter dates not added yet.'}
+  src:'Source: Wappingers CSD 2026–27 School Calendar (BOE approved 2/9/2026). 182 student days. Half days and Regents days count as school days. 4 emergency days built in; make-up days, if needed: 5/28, 3/29, 3/22, 3/23. Quarter dates not added yet.'},
+
+ lisd:{name:'Lewisville ISD',short:'Lewisville ISD',state:'TX',zips:['75057','75067','75077','75022','75028','75056','75010'],edition:'LISD Edition',tz:'America/Chicago',tzName:'Central',
+  start:'2026-08-12',end:'2027-05-21',
+  off:{'2026-09-07':'Labor Day','2026-10-09':'Staff Day','2026-10-12':'Columbus Day','2026-11-03':'Staff Day','2027-01-04':'Staff Day','2027-01-18':'MLK Day','2027-02-15':'Staff Day','2027-03-26':'Holiday','2027-03-29':'Bad Weather Day'},
+  recess:[['2026-11-23','2026-11-27','Thanksgiving Break'],['2026-12-21','2027-01-01','Winter Break'],['2027-03-15','2027-03-19','Spring Break']],
+  qs:[{q:'Q1',a:'2026-08-12',b:'2026-10-08'},{q:'Q2',a:'2026-10-13',b:'2026-12-18'},{q:'Q3',a:'2027-01-05',b:'2027-03-12'},{q:'Q4',a:'2027-03-22',b:'2027-05-21'}],
+  wc:['#cfd3da','#d3ddf0','#93a9d8','#4a67b0','#223f87','#0d1f4d'],offC:'#d4a017',offInk:'#7d5c00',ink:'#0d1f4d',card:'#0d1f4d',logo:'navy',
+  check:'Dates are from the district’s official calendar. The colors and “LISD Edition” name are placeholders until a high school is picked.',
+  src:'Source: Lewisville ISD 2026–27 Academic Calendar (lisd.net). 174 student days (84 first semester, 90 second). Early release days (12/18, 5/21) count as school days. 3/29 is a bad weather make-up day: school is in session only if snow days are used. Quarters are the district’s nine-week grading periods.'}
 };

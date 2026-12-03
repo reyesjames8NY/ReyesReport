@@ -6,6 +6,13 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <title>Reyes Report™ · School Year Today</title>
 <meta name="description" content="See where you are in the school year: every school day as a bar, days off in gold, and today pinned. From the Reyes Report.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reyes Report">
+<meta property="og:title" content="Reyes Report™ · SchoolScape™ school year calendar">
+<meta property="og:description" content="See where you are in the school year: every school day as a bar, days off in gold, and today pinned.">
+<meta property="og:url" content="https://www.reyesreport.com/">
+<meta property="og:image" content="https://www.reyesreport.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -285,11 +292,13 @@ h3{font-size:16px;margin:16px 0 6px}
     <span class="preview">Preview date</span>
     <div class="nav">
       <button id="prev" aria-label="Show earlier date">‹</button>
-      <input type="date" id="pick" min="2026-08-24" max="2027-07-02" aria-label="Show date">
+      <input type="date" id="pick" min="2026-08-01" max="2027-07-02" aria-label="Show date">
       <button id="next" aria-label="Show later date">›</button>
       <button id="now" class="now">Today</button>
       <button id="board" aria-pressed="false" title="Classroom board mode">Board</button>
       <button id="cbBtn" aria-pressed="false" title="Color-blind friendly colors">◐ Color-blind</button>
+      <button id="shareBtn" title="Copy a link to this school">↗ Share</button>
+      <span id="shareLive" class="sr" aria-live="polite"></span>
       <button id="fs" aria-label="Full screen" title="Full screen">⛶</button>
     </div>
   </div>
@@ -337,7 +346,7 @@ h3{font-size:16px;margin:16px 0 6px}
   <section class="mine-box" hidden>
     <div class="mine-head"><h2>Your dates</h2><span class="saved" id="saved"></span></div>
     <form id="addF" class="addf">
-      <input type="date" id="mDate" required min="2026-08-24" max="2027-07-02" aria-label="Date">
+      <input type="date" id="mDate" required min="2026-08-01" max="2027-07-02" aria-label="Date">
       <input id="mLabel" required maxlength="40" placeholder="Unit 3 test, project due…" aria-label="What is it">
       <select id="mType" aria-label="Kind"><option value="test">Test</option><option value="due">Due date</option><option value="rc">Report cards</option><option value="event">Event</option></select>
       <button>Add date</button>
@@ -351,7 +360,7 @@ h3{font-size:16px;margin:16px 0 6px}
     <p class="links"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
   </footer>
 </main>
-<script src="districts.js?v=20261202e"></script>
+<script src="districts.js?v=20261203a"></script>
 <script>
 {
 const D=s=>new Date(s+'T00:00:00Z'),S=d=>d.toISOString().slice(0,10);
@@ -394,7 +403,7 @@ const qGet=()=>{try{const o=JSON.parse(localStorage.getItem('rr-qs')||'{}');retu
 const qSet=o=>{try{localStorage.setItem('rr-qs',JSON.stringify(o));return true}catch(e){return false}};
 function load(key){
   DI=DISTRICTS[key]||DISTRICTS.necsd;START=DI.start;END=DI.end;QMINE=!!(qGet()[key]||[]).length;QS=(QMINE?qGet()[key]:DI.qs).map(q=>Object.assign({},q));days=[];by={};let n=0;
-  for(let s='2026-08-24';s<='2027-07-04';s=add(s,1)){
+  for(let s='2026-08-01';s<='2027-07-04';s=add(s,1)){
     const w=D(s).getUTCDay();let t;
     if(w===0||w===6)t='weekend';else if(s<START||s>END)t='out';else if(DI.off[s])t='off';else{t='school';n++}
     const d={s,w,t,n:t==='school'?n:0,hol:t==='off'?DI.off[s]:'',mon:add(s,-((w+6)%7))};days.push(d);by[s]=d}
@@ -407,7 +416,7 @@ function load(key){
   $('chk').hidden=!DI.check;$('chkTxt').textContent=DI.check||'';
   $('distName').textContent=DI.name+', '+DI.state;
   $('sub').textContent='Each column is one day. '+TOTAL+' student days, '+fMD.format(D(START))+', 2026 to '+fMD.format(D(END))+', 2027.';
-  $('src').textContent=DI.src+(DI.check?' Not yet verified.':'')+(QMINE?' Quarters: your own dates, saved on this device.':'')+' Updates itself each day, New York time.';$('qEdBtn').classList.toggle('on',QMINE);$('qEdBtn').textContent=QMINE?'✎ Your quarters':'✎ Quarters';
+  $('src').textContent=DI.src+(DI.check?' Not yet verified.':'')+(QMINE?' Quarters: your own dates, saved on this device.':'')+' Updates itself each day, '+(DI.tzName||'New York')+' time.';$('qEdBtn').classList.toggle('on',QMINE);$('qEdBtn').textContent=QMINE?'✎ Your quarters':'✎ Quarters';
   $('rr').src=LOGOS[DI.logo];
   $('unv').hidden=DI.status!=='unverified';
   if(DI.status==='unverified')$('unvTxt').textContent='Claude built this from an uploaded calendar'+(DI.stated&&DI.stated!==TOTAL?' and counts '+TOTAL+' student days, but the calendar says '+DI.stated+'. ':'. ')+'Check the days off before relying on it.';
@@ -418,8 +427,8 @@ function load(key){
 const cnt=(a,z)=>days.filter(x=>x.t==='school'&&x.s>=a&&x.s<=z).length;
 const prevSchool=s=>{for(let i=days.indexOf(by[s]);i>=0;i--)if(days[i].t==='school')return days[i];return null};
 const nextSchool=s=>{for(let i=days.indexOf(by[s]);i<days.length;i++)if(days[i].t==='school')return days[i];return null};
-const nyToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
-const clampDate=s=>s<'2026-08-24'?'2026-08-24':s>'2027-07-04'?'2027-07-04':s;
+const nyToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:(DI&&DI.tz)||'America/New_York'}).format(new Date());
+const clampDate=s=>s<'2026-08-01'?'2026-08-01':s>'2027-07-04'?'2027-07-04':s;
 
 // ---- Your dates ----
 const MT={test:['Test','#0f8b8d'],due:['Due','#d97706'],rc:['Report cards','#2e7d4f'],event:['Event','#c2185b']};
@@ -428,7 +437,8 @@ const myDates=()=>mine.filter(m=>m.dist===DI.key).sort((a,b)=>a.s<b.s?-1:1);
 
 let ls={};try{ls=JSON.parse(localStorage.getItem('rr-today')||'{}')}catch(e){}
 const VIEWS=['year','quarter','month','week'];
-const st={view:VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(ls.view||'year'),mark:'pin',focus:clampDate(nyToday()),preview:false,dist:DISTRICTS[ls.dist]?ls.dist:'necsd',board:ls.board===undefined?innerWidth>=2400:!!ls.board};
+const urlKey=()=>{try{const k=(new URLSearchParams(location.search).get('school')||location.pathname.replace(/^\/|\/$/g,'')).toLowerCase();return DISTRICTS[k]?k:null}catch(e){return null}};
+const st={view:VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(ls.view||'year'),mark:'pin',focus:clampDate(nyToday()),preview:false,dist:urlKey()||(DISTRICTS[ls.dist]?ls.dist:'necsd'),board:ls.board===undefined?innerWidth>=2400:!!ls.board};
 Object.keys(DISTRICTS).forEach(k=>DISTRICTS[k].key=k);
 const save=()=>{try{localStorage.setItem('rr-today',JSON.stringify({view:preLand!==null?preLand:st.view,mark:st.mark,dist:st.dist,board:st.board}))}catch(e){}};
 
@@ -579,7 +589,20 @@ function fillDist(){
   const live=Object.values(DISTRICTS).filter(d=>d.state===s);
   $('dSel').innerHTML=(live.some(d=>d.key===st.dist)?'':'<option value="" disabled selected>Choose a school…</option>')+live.map(d=>'<option value="'+d.key+'"'+(d.key===st.dist?' selected':'')+'>'+esc(d.name)+(d.check?' (not yet verified)':'')+'</option>').join('')+((SOON[s]||[]).length?'<optgroup label="Calendar coming soon">'+SOON[s].map(n=>'<option disabled>'+esc(n)+'</option>').join('')+'</optgroup>':'')+(SAMPLE?'<option value="+add">＋ Add another district…</option>':'<option value="+add">＋ Your district? (coming soon)</option>')+(live.length?'':'<option disabled selected>No districts yet</option>');
 }
-function pick(k){st.dist=k;save();$('qEdMsg').textContent='';$('distBox').open=false;load(k);fillDist();render()}
+function pick(k){const ch=k!==st.dist;st.dist=k;save();$('qEdMsg').textContent='';$('distBox').open=false;load(k);fillDist();render();syncUrl(ch)}
+// each school has its own link: reyesreport.com/<key from districts.js> (that small page sets the link preview, then opens /?school=<key>)
+const shareUrl=()=>location.origin+'/'+encodeURIComponent(DI.key);
+const longName=n=>n.replace(/ CSD$/,' Central School District').replace(/ UFSD$/,' Union Free School District').replace(/ SD$/,' School District');
+const setTitle=()=>{document.title='Reyes Report™ · '+longName(DI.name)+' SchoolScape™'};
+function syncUrl(push){setTitle();
+  if(location.protocol==='file:'||(location.pathname==='/'+DI.key&&!location.search))return;
+  try{history[push?'pushState':'replaceState']({school:DI.key},'','/'+encodeURIComponent(DI.key)+location.hash)}catch(e){}}
+addEventListener('popstate',()=>{const k=urlKey()||'necsd';if(k!==st.dist){st.dist=k;save();$('qEdMsg').textContent='';load(k);fillDist();render()}setTitle()});
+$('shareBtn').onclick=async()=>{const b=$('shareBtn'),u=shareUrl(),t=DI.name+' school year · Reyes Report';
+  if(navigator.share){try{await navigator.share({title:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+  let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+  if(!ok){try{const a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}}
+  b.textContent=ok?'✓ Link copied':'Copy failed';$('shareLive').textContent=ok?'Link to '+DI.short+' copied.':'';setTimeout(()=>{b.textContent='↗ Share'},2000)};
 $('stSel').onchange=()=>{fillDist();$('distMsg').textContent=LIVEST.includes($('stSel').value)?'':'Districts in '+$('stSel').value+' are coming soon.'};
 $('dSel').onchange=e=>{if(!e.target.value)return;if(e.target.value==='+add'){openAdd('',$('stSel').value);fillDist();return}pick(e.target.value);$('distMsg').textContent=''};
 function openAdd(name,state){$('addD').hidden=false;$('addDF').querySelectorAll('label,#adGo').forEach(x=>x.hidden=!SAMPLE);$('adHint').hidden=!SAMPLE;$('adName').value=name||'';$('adState').innerHTML=ALLST.map(s=>'<option'+(s===(state||'NY')?' selected':'')+'>'+s+'</option>').join('');$('adMsg').textContent=SAMPLE?'':'Adding your own district is coming soon to Reyes Report. Right now the site has '+Object.values(DISTRICTS).map(d=>d.short).join(', ')+'.';$('distBox').open=false;$('addD').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -666,7 +689,7 @@ const lsSet=()=>{try{localStorage.setItem('rr-dates',JSON.stringify(mine))}catch
 mine=lsGet();$('saved').textContent='Saved in this browser';
 (async()=>{try{SAMPLE=await window.claude?.use?.('sample')||null}catch(e){}})();
 (async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;DB=db;distCol=db.collection('districts');
-  distCol.onSnapshot(snap=>{snap.docs.forEach(x=>{const d=fromDoc(x.id,x.data());if(d&&!(DISTRICTS[x.id]&&!DISTRICTS[x.id].shared))DISTRICTS[x.id]=d});if(!restored){restored=true;if(ls.dist&&DISTRICTS[ls.dist])st.dist=ls.dist}
+  distCol.onSnapshot(snap=>{snap.docs.forEach(x=>{const d=fromDoc(x.id,x.data());if(d&&!(DISTRICTS[x.id]&&!DISTRICTS[x.id].shared))DISTRICTS[x.id]=d});if(!restored){restored=true;const u=urlKey();if(u)st.dist=u;else if(ls.dist&&DISTRICTS[ls.dist])st.dist=ls.dist}
     load(st.dist);fillDist();render()},()=>{})}catch(e){}})();
 (async()=>{try{const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');if(!db||!user)return;const id=await user.id();if(!id)return;
   dbCol=db.collection('data/users/'+id+'/dates');
@@ -705,6 +728,6 @@ $('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscr
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)){st.view=v;render()}});
 setInterval(()=>{if(!st.preview&&st.focus!==clampDate(nyToday()))go(nyToday())},60000);
 $('mDate').value=st.focus;
-load(st.dist);fillDist();if(LAND.matches)onLand();if(st.board)applyBoard();else render();ro.observe($('rows'));
+load(st.dist);fillDist();syncUrl(false);if(LAND.matches)onLand();if(st.board)applyBoard();else render();ro.observe($('rows'));
 }
 </script>
