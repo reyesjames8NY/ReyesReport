@@ -267,6 +267,15 @@ h3{font-size:16px;margin:16px 0 6px}
 .head .distp input,.head .distp select{background:light-dark(#fff,#141c3c)}
 .head .distp .row button{background:#0d1b4b;color:#fff;border-color:#0d1b4b;min-width:72px}
 }
+/* mini year bar in the header: the whole year at a glance; tap a spot to preview that date */
+.today{flex-wrap:wrap}
+.tmicro{flex:0 0 100%;order:9;margin-top:10px;background:rgba(255,255,255,.07);border-radius:8px;padding:6px 8px 0;cursor:pointer}
+.tmicro svg{display:block;width:100%;height:40px}
+.tml{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.62);padding:2px 0 3px}
+.tmicro:hover{background:rgba(255,255,255,.11)}
+.board .tmicro svg{height:54px}.board .tml{font-size:13px}
+@media(max-width:600px){.tmicro{grid-column:1/-1;margin-top:2px}.tmicro svg{height:36px}.tml{font-size:10.5px}}
+@media (orientation:landscape) and (max-height:540px){.tmicro{display:none}}
 /* accessibility: text version for screen readers, skip link, keyboard focus ring */
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:#0d1b4b;color:#fff;font:600 15px Inter,sans-serif;padding:10px 16px;border-radius:8px;text-decoration:none}
@@ -303,6 +312,7 @@ h3{font-size:16px;margin:16px 0 6px}
       <div class="tcell mine" id="tMine"></div>
       <div class="tcell status" id="tStatus"></div>
       <div class="tcell ttl" id="tTitle"></div>
+      <div class="tmicro" id="tMicro" role="img" aria-label="Mini view of the whole school year"><svg id="tMicroSvg" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tml" id="tMicroLab" aria-hidden="true"></div></div>
       <div class="prog"><i id="tBar"></i><em title="Halfway"></em></div>
     </div>
   </div>
@@ -491,6 +501,7 @@ function info(){
   const up=myDates().find(m=>m.s>=f);
   if(up){const k=cnt(add(f,1),up.s)-(by[up.s]&&by[up.s].t==='school'?1:0);$('tMine').innerHTML='<b>Next: '+esc(up.label)+'</b><span>'+fShort.format(D(up.s))+(up.s===f?' · today':' · in '+(k+1)+' school day'+(k?'s':''))+'</span>'}else $('tMine').textContent='';
   $('tBar').style.width=(done/TOTAL*100)+'%';
+  if(typeof drawMicro==='function')drawMicro();
   const fs2=F({month:'short',day:'numeric'});
   $('qs').hidden=!QS.length;
   $('qs').innerHTML=QS.map(q=>{const s2=f>q.b?'done':f>=q.a?'now':'next';const tick=s2==='now'?'<i style="width:'+Math.min(100,cnt(q.a,f)/q.n*100)+'%"></i>':'';
@@ -501,7 +512,7 @@ const LAND=matchMedia('(orientation: landscape) and (max-height: 540px)');
 let K=1;
 const availH=()=>innerHeight/K;
 function rowsFor(W){
-  const f=st.focus,land=LAND.matches,bd=boardOn(),AH=availH();
+  const f=st.focus,land=LAND.matches,bd=boardOn(),mb=$('tMicro'),AH=availH()-(mb&&mb.offsetHeight?mb.offsetHeight+10:0);
   const fill=(reserve,min)=>Math.max(min,Math.round(AH-reserve));
   const mEnd=a=>{const d=D(a);d.setUTCMonth(d.getUTCMonth()+1);d.setUTCDate(0);return S(d)};
   const one=W<600?300:420,bigH=land?fill(150,200):bd?fill(300,360):one;
@@ -740,6 +751,26 @@ $('mList').onclick=async e=>{const id=e.target.dataset&&e.target.dataset.id;if(!
 let lastW=0;
 const ro=new ResizeObserver(()=>{const w=$('rows').clientWidth;if(w!==lastW){lastW=w;render()}});
 const go=s=>{st.focus=clampDate(s);st.preview=st.focus!==nyToday();render()};
+// ---- mini year bar (same look as the homepage strip)
+const NIGHT=['#5a6a9e','#7f8fc4','#a3b1e0','#c7d1f2','#ffffff'];
+function drawMicro(){const svg=$('tMicroSvg');if(!svg)return;const yr=days.filter(d=>d.s>=START&&d.s<=END),N=yr.length;if(!N)return;
+  const W=1000,h=60,base=h-2,full=base-6,cw=W/N,bw=Math.max(.6,cw*.78),f=st.focus;let o='',tx=null;
+  yr.forEach((d,i)=>{const x=(i*cw).toFixed(2),past=d.s<f;
+    if(d.t==='weekend')o+='<rect x="'+x+'" y="'+(base-3)+'" width="'+bw.toFixed(2)+'" height="3" fill="rgba(255,255,255,.18)"/>';
+    else if(d.t==='off'){const bh=full*.22;o+='<rect x="'+x+'" y="'+(base-bh).toFixed(1)+'" width="'+bw.toFixed(2)+'" height="'+bh.toFixed(1)+'" fill="#d6b56a" opacity="'+(past?.55:1)+'"/>'}
+    else if(d.t==='school'){const bh=full*(.45+.11*d.k);o+='<rect x="'+x+'" y="'+(base-bh).toFixed(1)+'" width="'+bw.toFixed(2)+'" height="'+bh.toFixed(1)+'" fill="'+NIGHT[Math.min(5,d.k)-1]+'" opacity="'+(past?.42:1)+'"/>';
+      if(d.n===HALF){const hx=i*cw+cw/2;o+='<line x1="'+hx+'" x2="'+hx+'" y1="2" y2="'+base+'" stroke="#c9b3ee" stroke-width="1.2" stroke-dasharray="3 3"/>'}}
+    if(tx===null&&d.s>=f)tx=i*cw+cw/2});
+  QS.slice(0,-1).forEach(q=>{const i=yr.findIndex(d=>d.s>q.b);if(i>0){const qx=i*cw-cw*.11;o+='<line x1="'+qx+'" x2="'+qx+'" y1="2" y2="'+base+'" stroke="#7fd3a0" stroke-width="1.2" stroke-dasharray="3 3"/>'}});
+  o+='<line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" stroke="rgba(255,255,255,.3)" stroke-width="1"/>';
+  if(tx!==null)o+='<rect x="'+(tx-1.25)+'" y="0" width="2.5" height="'+base+'" fill="#e4572e"/><circle cx="'+tx+'" cy="5" r="5" fill="#e4572e" stroke="#0d1b4b" stroke-width="2"/>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+h);svg.innerHTML=o;
+  const mo=[];let lm='';yr.forEach(d=>{const m=d.s.slice(0,7);if(m!==lm){lm=m;mo.push(fMon.format(D(d.s)).slice(0,3))}});$('tMicroLab').innerHTML=mo.map(m=>'<span>'+m+'</span>').join('')}
+$('tMicro').onclick=e=>{const r=$('tMicroSvg').getBoundingClientRect(),yr=days.filter(d=>d.s>=START&&d.s<=END);if(!yr.length||!r.width)return;
+  let i=Math.floor((e.clientX-r.left)/r.width*yr.length);i=Math.max(0,Math.min(yr.length-1,i));let d=yr[i];
+  if(d.t!=='school'){const nx=yr.slice(i).find(x=>x.t==='school')||[...yr.slice(0,i)].reverse().find(x=>x.t==='school');if(nx)d=nx}
+  go(d.s)};
+
 const setView=v=>{st.view=v;try{history.replaceState(null,'','#'+v)}catch(x){}save();render()};
 $('views').onclick=e=>{const v=e.target.dataset.v;if(v&&!e.target.disabled)setView(v)};
 $('marks').onclick=e=>{const m=e.target.dataset.m;if(!m)return;st.mark=m;save();render()};
