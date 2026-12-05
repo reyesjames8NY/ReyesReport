@@ -38,7 +38,7 @@ a{color:var(--link);text-underline-offset:2px}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:3px}
 code{font-size:.9em;background:light-dark(#eef0f5,#0a1028);padding:1px 5px;border-radius:5px}
 .tm{font-size:.6em;vertical-align:.6em;margin-left:.05em}
-.foot{margin:22px 4px 0;color:var(--soft);font-size:13px;text-align:center;line-height:1.5}
+.foot{margin:13px 4px 0;color:var(--soft);font-size:11px;text-align:center;line-height:1.5}
 .foot p{margin:0 0 4px}
 @media(min-width:1600px){body{font-size:19px}.bar .in,.doc{max-width:900px}h2{font-size:23px}.lede{font-size:20px}}
 @media print{.bar{background:none;color:#000;border-bottom:1px solid #999}.brand{color:#000}.back{display:none}.card{border:0;padding:0}body{background:#fff;color:#000}}
@@ -46,8 +46,8 @@ code{font-size:.9em;background:light-dark(#eef0f5,#0a1028);padding:1px 5px;borde
 <header class="bar"><div class="in"><a class="brand" href="/">Reyes Report<span class="tm">™</span></a><a class="back" href="/">← Back to SchoolScape</a></div></header>
 <main class="doc"><article class="card">
 <h1>Privacy Policy</h1>
-<p class="upd">Last updated: December 3, 2026</p>
-<p class="lede"><strong>The short version:</strong> Reyes Report has no accounts and collects no student data. Anything you type, such as your quarter dates or your own test dates, stays in your own browser. We only see anonymous visit counts.</p>
+<p class="upd">Last updated: December 5, 2026</p>
+<p class="lede"><strong>The short version:</strong> Reyes Report has no accounts and collects no student data. Anything you type, such as your quarter dates, your own test dates or calendar links you add, is saved in your own browser. We only see anonymous visit counts.</p>
 
 <h2>Who we are</h2>
 <p>Reyes Report (reyesreport.com) is a free school-calendar website run by J.J. Reyes. It shows school-year calendars as a SchoolScape™ chart. This page explains what information the site handles. It applies to reyesreport.com only.</p>
@@ -67,8 +67,19 @@ code{font-size:.9em;background:light-dark(#eef0f5,#0a1028);padding:1px 5px;borde
 <li>Quarter dates you type in.</li>
 <li>Your own dates, such as tests or project due dates.</li>
 <li>Whether color-blind mode is on.</li>
+<li>Calendar links you add as layers, and a copy of those calendars’ events.</li>
 </ul>
 <p>We can’t see these, and they don’t follow you to other devices. To erase them, clear this site’s data in your browser settings.</p>
+
+<h2>Calendar layers</h2>
+<p>You can add calendar links (iCal, .ics or webcal), such as a Google Classroom class calendar, a sports schedule or a school events calendar, to show their events on your SchoolScape™ chart. Here is what happens:</p>
+<ul>
+<li>The links you add, and the events from them, are saved only in your own browser.</li>
+<li>Web browsers can’t read most calendar links straight from another website. So when your chart loads a calendar, your browser sends that one link to reyesreport.com, which fetches the calendar and passes it straight back to your browser.</li>
+<li>reyesreport.com doesn’t save, log or share the link or the calendar. The link is sent inside the request, not in the web address, so it doesn’t appear in our host’s address logs.</li>
+<li>The calendar’s own website (for example Google, ArbiterLive or MaxPreps) sees a request from reyesreport.com, not from you.</li>
+</ul>
+<p>Some calendar links, like a Google “secret address,” work like a password. Only add links you’re allowed to use, and please don’t add calendars that contain private student information. To remove a calendar, tap × next to it under Calendar layers.</p>
 
 <h2>Finding your school</h2>
 <p>The school finder uses the U.S. Department of Education’s public list of schools (NCES), stored on reyesreport.com. ZIP codes and names you search for are looked up in your own browser and are not sent to us or anyone else.</p>
